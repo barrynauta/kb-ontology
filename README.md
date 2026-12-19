@@ -1,6 +1,6 @@
 # kb — a slim core ontology for a personal knowledge base
 
-Namespace: `https://ns.nauta.be/kb#` · prefix `kb:` · version 0.1 · licence [CC BY 4.0](LICENSE)
+Namespace: `https://ns.nauta.be/kb#` · prefix `kb:` · version 0.2 · licence [CC BY 4.0](LICENSE)
 
 A small vocabulary for giving a personal, LLM-maintained knowledge base of markdown files some
 structure: **people, organisations, projects, conversations, messages, events, todos and
@@ -36,7 +36,7 @@ Nothing here needs to resolve for your own knowledge base to work.
 | `kb:Conversation` | `sioc:Thread` | an exchange on one `kb:channel` |
 | `kb:Message` | `sioc:Post`, `as:Note` | one contribution to a conversation |
 | `kb:Event` | `schema:Event` | calendar items (pointer via `kb:externalId`) |
-| `kb:Todo` | `schema:Action` | a board line with `kb:priority`, `kb:due`, `schema:actionStatus` |
+| `kb:Todo` | `schema:Action` | a board line with `schema:actionStatus`, optional `kb:priority` (Eisenhower quadrant; none means unsorted) and `kb:due` |
 | `kb:Decision` | `prov:Entity` | what was decided, by whom, when, why, what it supersedes |
 | `kb:Topic` | `skos:Concept` | subjects, instead of free-form tags |
 
@@ -71,8 +71,8 @@ classDiagram
     externalId
   }
   class Todo {
-    priority «Priority»
-    due date
+    priority «Priority» 0..1
+    due date 0..1
     lowEffort boolean
     actionStatus «schema.org»
   }
@@ -107,7 +107,7 @@ classDiagram
 
 Any resource can also point at people, projects or topics with `kb:mentions` and `kb:about`.
 The concept schemes are: Channels (email, meeting, messaging, call, AI chat), Priorities
-(urgent, important, follow-up, low), Relations (self, family, partner, friend, colleague,
+(urgent Q1, important Q2, follow-up Q3, low Q4; a todo without one is unsorted), Relations (self, family, partner, friend, colleague,
 public figure) and Statuses (idea, proposed, active, paused, decided, done, revoked).
 
 Full documentation: <https://ns.nauta.be/kb/> · Turtle: [`kb.ttl`](kb.ttl)
@@ -136,7 +136,25 @@ A todo line on a board:
 `#important` → `kb:priority`, `[ ]` / `[~]` / `[x]` → `schema:actionStatus`, `(due …)` → `kb:due`,
 `@…` → `kb:partOf`, `^t-…` → the todo's stable id.
 
-The same example as RDF is in [`examples/example.ttl`](examples/example.ttl) (fictional people).
+### Todos and the Eisenhower quadrants
+
+| Board tag | `kb:priority` | Quadrant | Action |
+|---|---|---|---|
+| `#urgent` | `kb:urgent` | Q1: urgent and important | Do now |
+| `#important` | `kb:important` | Q2: important, not urgent | Schedule |
+| `#followup` | `kb:followup` | Q3: urgent, less important | Follow up or delegate |
+| `#low` | `kb:low` | Q4: neither | Later or drop |
+| *(no tag)* | *(none)* | Unsorted | Triage |
+
+Priority is optional. A todo without one is **unsorted**: a state you leave by triaging, not a
+value you set. A todo also needs no project or source, so a bare line such as
+`- [ ] Replace the bike lights ^t-20261219-c3d4` is a complete `kb:Todo`.
+
+In the ontology each priority carries its quadrant as `skos:notation` (`Q1` to `Q4`) and its board
+tag as `skos:altLabel` (`#urgent`), so a parser can map tags without a hard-coded table.
+
+The same examples as RDF are in [`examples/example.ttl`](examples/example.ttl) (fictional people),
+including the unsorted todo.
 
 ## Validation
 
@@ -158,6 +176,13 @@ value "valid" by inferring its type.
 ## Roadmap
 
 Phase 2 candidates: Place, Document, Procedure, Recipe, LearningSession, Observation.
+
+## Changes
+
+- **0.2** (19 Dec 2026): `kb:priority` is optional; a todo without one is unsorted. Priorities
+  carry their quadrant (`skos:notation`) and board tag (`skos:altLabel`). The SHACL shape no
+  longer requires a priority.
+- **0.1** (19 Dec 2026): first version.
 
 ## Licence
 
