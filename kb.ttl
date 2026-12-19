@@ -20,8 +20,10 @@
 
 <https://ns.nauta.be/kb>
     a owl:Ontology ;
-    owl:versionIRI <https://ns.nauta.be/kb/0.1> ;
-    owl:versionInfo "0.1" ;
+    owl:versionIRI <https://ns.nauta.be/kb/0.2> ;
+    owl:versionInfo "0.2" ;
+    owl:priorVersion <https://ns.nauta.be/kb/0.1> ;
+    skos:changeNote "0.2 (19 Dec 2026): kb:priority is optional; a todo without one is unsorted. The priorities carry their Eisenhower quadrant (skos:notation Q1 to Q4) and board tag (skos:altLabel)."@en ;
     dcterms:title "KB - a slim core ontology for a personal knowledge base"@en ;
     dcterms:description """A small core vocabulary for structuring a personal, LLM-maintained
 knowledge base of markdown files: people, organisations, projects, conversations,
@@ -86,7 +88,7 @@ kb:Todo a owl:Class ;
     rdfs:label "Todo"@en ;
     rdfs:subClassOf schema:Action ;
     skos:definition "An action the owner intends to take, kept as a line on a todo board."@en ;
-    rdfs:comment "Status uses schema:actionStatus (PotentialActionStatus, ActiveActionStatus, CompletedActionStatus). Each line carries a stable block id so other resources can refer to it."@en .
+    rdfs:comment "Status uses schema:actionStatus (PotentialActionStatus, ActiveActionStatus, CompletedActionStatus). Each line carries a stable block id so other resources can refer to it. Only a name and a status are required: kb:priority, kb:due, a project (kb:partOf) and a source (kb:source) are optional, and a todo without a priority is unsorted until it is triaged."@en .
 
 kb:Decision a owl:Class ;
     rdfs:label "Decision"@en ;
@@ -121,17 +123,22 @@ kb:aiChat   a kb:Channel ; skos:inScheme kb:Channels ; skos:prefLabel "AI chat"@
 kb:Priority a owl:Class ;
     rdfs:label "Priority"@en ;
     rdfs:subClassOf skos:Concept ;
-    skos:definition "An Eisenhower-matrix quadrant for a todo."@en .
+    skos:definition "An Eisenhower-matrix quadrant for a todo."@en ;
+    rdfs:comment "There is no concept for unsorted: a todo without a kb:priority is unsorted, a state left by triage rather than a value to set."@en .
 
 kb:Priorities a skos:ConceptScheme ; rdfs:label "Priorities (Eisenhower)"@en .
 kb:urgent    a kb:Priority ; skos:inScheme kb:Priorities ; skos:prefLabel "urgent"@en ;
-    skos:definition "Urgent and important: do now."@en .
+    skos:notation "Q1" ; skos:altLabel "#urgent" ;
+    skos:definition "Q1, urgent and important: do now."@en .
 kb:important a kb:Priority ; skos:inScheme kb:Priorities ; skos:prefLabel "important"@en ;
-    skos:definition "Important, not urgent: schedule."@en .
+    skos:notation "Q2" ; skos:altLabel "#important" ;
+    skos:definition "Q2, important, not urgent: schedule."@en .
 kb:followup  a kb:Priority ; skos:inScheme kb:Priorities ; skos:prefLabel "follow-up"@en ;
-    skos:definition "Urgent, less important: follow up or delegate."@en .
+    skos:notation "Q3" ; skos:altLabel "#followup" ;
+    skos:definition "Q3, urgent, less important: follow up or delegate."@en .
 kb:low       a kb:Priority ; skos:inScheme kb:Priorities ; skos:prefLabel "low"@en ;
-    skos:definition "Neither urgent nor important."@en .
+    skos:notation "Q4" ; skos:altLabel "#low" ;
+    skos:definition "Q4, neither urgent nor important: later or drop."@en .
 
 kb:Relation a owl:Class ;
     rdfs:label "Relation"@en ;
@@ -285,6 +292,7 @@ kb:sent a owl:DatatypeProperty ;
 kb:priority a owl:ObjectProperty ;
     rdfs:label "priority"@en ;
     skos:definition "Eisenhower quadrant of a todo."@en ;
+    rdfs:comment "Optional. A todo without a priority is unsorted: captured but not yet triaged into a quadrant."@en ;
     rdfs:domain kb:Todo ;
     rdfs:range kb:Priority .
 
