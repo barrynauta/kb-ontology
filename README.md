@@ -40,6 +40,76 @@ Nothing here needs to resolve for your own knowledge base to work.
 | `kb:Decision` | `prov:Entity` | what was decided, by whom, when, why, what it supersedes |
 | `kb:Topic` | `skos:Concept` | subjects, instead of free-form tags |
 
+## Data model
+
+How the classes connect. Solid lines are properties with a declared domain and range; dotted
+lines are the general properties (`kb:source`, `kb:about`, `kb:partOf`), which have no fixed
+domain and are shown where they are typically used. Values in `«...»` are SKOS concept schemes.
+
+```mermaid
+classDiagram
+  direction LR
+
+  class Person {
+    relation «Relation»
+  }
+  class Membership
+  class Organisation
+  class Project {
+    status «Status»
+    board
+  }
+  class Conversation {
+    channel «Channel»
+    externalId
+  }
+  class Message {
+    sent dateTime
+    externalId
+  }
+  class Event {
+    externalId
+  }
+  class Todo {
+    priority «Priority»
+    due date
+    lowEffort boolean
+    actionStatus «schema.org»
+  }
+  class Decision {
+    statement
+    decidedOn date
+    rationale
+    status «Status»
+  }
+  class Topic
+
+  Person "1" --> "*" Membership : membership
+  Membership --> Organisation : organization (ORG)
+  Membership --> Project : inProject
+  Project --> Organisation : organisation
+
+  Conversation --> "*" Person : participant
+  Conversation --> Event : event
+  Message ..> Conversation : partOf
+  Message --> Person : from, to
+
+  Todo ..> Project : partOf
+  Todo ..> Conversation : source
+  Todo ..> Message : source
+
+  Decision --> "*" Person : decidedBy
+  Decision --> Decision : supersedes
+  Decision ..> Conversation : source
+  Decision ..> Project : about
+  Decision ..> Topic : about
+```
+
+Any resource can also point at people, projects or topics with `kb:mentions` and `kb:about`.
+The concept schemes are: Channels (email, meeting, messaging, call, AI chat), Priorities
+(urgent, important, follow-up, low), Relations (self, family, partner, friend, colleague,
+public figure) and Statuses (idea, proposed, active, paused, decided, done, revoked).
+
 Full documentation: <https://ns.nauta.be/kb/> · Turtle: [`kb.ttl`](kb.ttl)
 
 ## In markdown
