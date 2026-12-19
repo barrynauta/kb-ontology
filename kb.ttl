@@ -1,0 +1,338 @@
+@prefix kb:      <https://ns.nauta.be/kb#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix schema:  <https://schema.org/> .
+@prefix org:     <http://www.w3.org/ns/org#> .
+@prefix sioc:    <http://rdfs.org/sioc/ns#> .
+@prefix as:      <https://www.w3.org/ns/activitystreams#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix doap:    <http://usefulinc.com/ns/doap#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+#################################################################
+#  Ontology
+#################################################################
+
+<https://ns.nauta.be/kb>
+    a owl:Ontology ;
+    owl:versionIRI <https://ns.nauta.be/kb/0.1> ;
+    owl:versionInfo "0.1" ;
+    dcterms:title "KB - a slim core ontology for a personal knowledge base"@en ;
+    dcterms:description """A small core vocabulary for structuring a personal, LLM-maintained
+knowledge base of markdown files: people, organisations, projects, conversations,
+messages, events, todos and decisions, with provenance throughout.
+It reuses FOAF, schema.org, W3C ORG, SIOC, ActivityStreams, PROV-O, SKOS and Dublin Core
+and only adds the glue terms those vocabularies lack. It is published as inspiration:
+copy it, adapt it, extend it under your own namespace."""@en ;
+    dcterms:creator [ a foaf:Person ; foaf:name "Barry Nauta" ] ;
+    dcterms:created "2026-12-19"^^xsd:date ;
+    dcterms:modified "2026-12-19"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "kb" ;
+    vann:preferredNamespaceUri "https://ns.nauta.be/kb#" ;
+    rdfs:seeAlso <https://ns.nauta.be/kb.ttl> .
+
+#################################################################
+#  Classes
+#################################################################
+
+kb:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:subClassOf foaf:Person , schema:Person ;
+    skos:definition "A person in the knowledge base: the owner, family, friends, colleagues, or public figures referred to in notes."@en ;
+    rdfs:comment "Use kb:relation to separate the owner's own circle (contacts) from public figures."@en .
+
+kb:Organisation a owl:Class ;
+    rdfs:label "Organisation"@en ;
+    rdfs:subClassOf org:Organization , schema:Organization ;
+    skos:definition "A company, institution, contractor, team or community."@en .
+
+kb:Membership a owl:Class ;
+    rdfs:label "Membership"@en ;
+    rdfs:subClassOf org:Membership ;
+    skos:definition "A person's role in an organisation over a period of time, optionally within a project."@en ;
+    rdfs:comment "Usually written inline under a person rather than as a file of its own."@en .
+
+kb:Project a owl:Class ;
+    rdfs:label "Project"@en ;
+    rdfs:subClassOf schema:Project ;
+    skos:definition "An undertaking or ongoing area of involvement: a work programme, a side project, or a life area such as a house move."@en ;
+    rdfs:comment "For software projects, also type the instance as doap:Project."@en .
+
+kb:Conversation a owl:Class ;
+    rdfs:label "Conversation"@en ;
+    rdfs:subClassOf sioc:Thread ;
+    skos:definition "An exchange between participants over one channel: an email thread, a meeting (with its transcript), a messaging chat, a call, or an AI chat session."@en ;
+    rdfs:comment "Typed by kb:channel rather than by subclass, so new channels need no new class."@en .
+
+kb:Message a owl:Class ;
+    rdfs:label "Message"@en ;
+    rdfs:subClassOf sioc:Post , as:Note ;
+    skos:definition "A single contribution to a conversation: an email, a chat message, a transcript turn."@en ;
+    rdfs:comment "Usually kept inside its conversation's file; promote it to its own resource only when something is derived from it."@en .
+
+kb:Event a owl:Class ;
+    rdfs:label "Event"@en ;
+    rdfs:subClassOf schema:Event ;
+    skos:definition "Something that happens at a time and place, such as a calendar entry."@en ;
+    rdfs:comment "Store a pointer to the source calendar entry (kb:externalId), not a copy of the calendar."@en .
+
+kb:Todo a owl:Class ;
+    rdfs:label "Todo"@en ;
+    rdfs:subClassOf schema:Action ;
+    skos:definition "An action the owner intends to take, kept as a line on a todo board."@en ;
+    rdfs:comment "Status uses schema:actionStatus (PotentialActionStatus, ActiveActionStatus, CompletedActionStatus). Each line carries a stable block id so other resources can refer to it."@en .
+
+kb:Decision a owl:Class ;
+    rdfs:label "Decision"@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "A settled choice: what was decided, by whom, when, why, and what it replaces."@en ;
+    rdfs:comment "Link to the conversation or meeting it came from with prov:wasDerivedFrom."@en .
+
+kb:Topic a owl:Class ;
+    rdfs:label "Topic"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A subject used to classify items, managed as a SKOS concept scheme instead of free-form tags."@en .
+
+#################################################################
+#  Controlled values (SKOS concept schemes)
+#################################################################
+
+kb:Channel a owl:Class ;
+    rdfs:label "Channel"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "The medium of a conversation."@en .
+
+kb:Channels a skos:ConceptScheme ; rdfs:label "Channels"@en .
+kb:email    a kb:Channel ; skos:inScheme kb:Channels ; skos:prefLabel "email"@en .
+kb:meeting  a kb:Channel ; skos:inScheme kb:Channels ; skos:prefLabel "meeting"@en ;
+    skos:definition "A meeting, in person or online, usually with a transcript and a linked kb:Event."@en .
+kb:messaging a kb:Channel ; skos:inScheme kb:Channels ; skos:prefLabel "messaging"@en ;
+    skos:altLabel "WhatsApp"@en , "Signal"@en , "Telegram"@en .
+kb:call     a kb:Channel ; skos:inScheme kb:Channels ; skos:prefLabel "call"@en .
+kb:aiChat   a kb:Channel ; skos:inScheme kb:Channels ; skos:prefLabel "AI chat"@en ;
+    skos:definition "A session with an AI assistant."@en .
+
+kb:Priority a owl:Class ;
+    rdfs:label "Priority"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "An Eisenhower-matrix quadrant for a todo."@en .
+
+kb:Priorities a skos:ConceptScheme ; rdfs:label "Priorities (Eisenhower)"@en .
+kb:urgent    a kb:Priority ; skos:inScheme kb:Priorities ; skos:prefLabel "urgent"@en ;
+    skos:definition "Urgent and important: do now."@en .
+kb:important a kb:Priority ; skos:inScheme kb:Priorities ; skos:prefLabel "important"@en ;
+    skos:definition "Important, not urgent: schedule."@en .
+kb:followup  a kb:Priority ; skos:inScheme kb:Priorities ; skos:prefLabel "follow-up"@en ;
+    skos:definition "Urgent, less important: follow up or delegate."@en .
+kb:low       a kb:Priority ; skos:inScheme kb:Priorities ; skos:prefLabel "low"@en ;
+    skos:definition "Neither urgent nor important."@en .
+
+kb:Relation a owl:Class ;
+    rdfs:label "Relation"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "How a person relates to the knowledge base's owner."@en .
+
+kb:Relations a skos:ConceptScheme ; rdfs:label "Relations to the owner"@en .
+kb:self         a kb:Relation ; skos:inScheme kb:Relations ; skos:prefLabel "self"@en .
+kb:family       a kb:Relation ; skos:inScheme kb:Relations ; skos:prefLabel "family"@en .
+kb:partner      a kb:Relation ; skos:inScheme kb:Relations ; skos:prefLabel "partner"@en .
+kb:friend       a kb:Relation ; skos:inScheme kb:Relations ; skos:prefLabel "friend"@en .
+kb:colleague    a kb:Relation ; skos:inScheme kb:Relations ; skos:prefLabel "colleague"@en .
+kb:publicFigure a kb:Relation ; skos:inScheme kb:Relations ; skos:prefLabel "public figure"@en .
+
+kb:Status a owl:Class ;
+    rdfs:label "Status"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "Lifecycle state of a project or decision."@en .
+
+kb:Statuses a skos:ConceptScheme ; rdfs:label "Statuses"@en .
+kb:idea     a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "idea"@en .
+kb:proposed a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "proposed"@en .
+kb:active   a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "active"@en .
+kb:paused   a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "paused"@en .
+kb:decided  a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "decided"@en .
+kb:done     a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "done"@en .
+kb:revoked  a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "revoked"@en .
+
+#################################################################
+#  Cross-cutting properties
+#################################################################
+
+kb:about a owl:ObjectProperty ;
+    rdfs:label "about"@en ;
+    rdfs:subPropertyOf dcterms:subject ;
+    skos:definition "The main subject of an item: a project, person, organisation or topic."@en .
+
+kb:mentions a owl:ObjectProperty ;
+    rdfs:label "mentions"@en ;
+    rdfs:subPropertyOf schema:mentions ;
+    skos:definition "Something referred to in an item without being its main subject."@en .
+
+kb:source a owl:ObjectProperty ;
+    rdfs:label "source"@en ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    skos:definition "The conversation, message, document or event an item was derived from."@en .
+
+kb:capturedVia a owl:DatatypeProperty ;
+    rdfs:label "captured via"@en ;
+    skos:definition "How the item entered the knowledge base, e.g. chat, cli, phone, hook, import."@en ;
+    rdfs:range xsd:string .
+
+kb:partOf a owl:ObjectProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:subPropertyOf dcterms:isPartOf ;
+    skos:definition "Containment: a message in a conversation, a todo or decision in a project."@en .
+
+kb:externalId a owl:DatatypeProperty ;
+    rdfs:label "external id"@en ;
+    skos:definition "Identifier of the item in the system it came from (calendar event id, mail message-id, chat id)."@en ;
+    rdfs:range xsd:string .
+
+#################################################################
+#  Person and organisation
+#################################################################
+
+kb:relation a owl:ObjectProperty ;
+    rdfs:label "relation"@en ;
+    skos:definition "How a person relates to the knowledge base's owner."@en ;
+    rdfs:domain kb:Person ;
+    rdfs:range kb:Relation .
+
+kb:membership a owl:ObjectProperty ;
+    rdfs:label "membership"@en ;
+    skos:definition "Links a person to one of their memberships."@en ;
+    owl:inverseOf org:member ;
+    rdfs:domain kb:Person ;
+    rdfs:range kb:Membership .
+
+kb:inProject a owl:ObjectProperty ;
+    rdfs:label "in project"@en ;
+    skos:definition "The project a membership or role is held for."@en ;
+    rdfs:domain kb:Membership ;
+    rdfs:range kb:Project .
+
+#################################################################
+#  Project
+#################################################################
+
+kb:status a owl:ObjectProperty ;
+    rdfs:label "status"@en ;
+    skos:definition "Lifecycle state of a project or decision."@en ;
+    rdfs:range kb:Status .
+
+kb:board a owl:DatatypeProperty ;
+    rdfs:label "board"@en ;
+    skos:definition "The todo board a project's or todo's items live on."@en ;
+    rdfs:range xsd:string .
+
+kb:organisation a owl:ObjectProperty ;
+    rdfs:label "organisation"@en ;
+    skos:definition "The organisation a project is run by or for."@en ;
+    rdfs:domain kb:Project ;
+    rdfs:range kb:Organisation .
+
+#################################################################
+#  Conversation and message
+#################################################################
+
+kb:channel a owl:ObjectProperty ;
+    rdfs:label "channel"@en ;
+    skos:definition "The medium of a conversation."@en ;
+    rdfs:domain kb:Conversation ;
+    rdfs:range kb:Channel .
+
+kb:participant a owl:ObjectProperty ;
+    rdfs:label "participant"@en ;
+    skos:definition "A person who took part in a conversation or event."@en ;
+    rdfs:range kb:Person .
+
+kb:event a owl:ObjectProperty ;
+    rdfs:label "event"@en ;
+    skos:definition "The calendar event a meeting conversation took place in."@en ;
+    rdfs:domain kb:Conversation ;
+    rdfs:range kb:Event .
+
+kb:from a owl:ObjectProperty ;
+    rdfs:label "from"@en ;
+    rdfs:subPropertyOf sioc:has_creator ;
+    skos:definition "The sender of a message."@en ;
+    rdfs:domain kb:Message ;
+    rdfs:range kb:Person .
+
+kb:to a owl:ObjectProperty ;
+    rdfs:label "to"@en ;
+    skos:definition "A recipient of a message."@en ;
+    rdfs:domain kb:Message ;
+    rdfs:range kb:Person .
+
+kb:sent a owl:DatatypeProperty ;
+    rdfs:label "sent"@en ;
+    rdfs:subPropertyOf dcterms:created ;
+    skos:definition "When a message was sent."@en ;
+    rdfs:domain kb:Message ;
+    rdfs:range xsd:dateTime .
+
+#################################################################
+#  Todo
+#################################################################
+
+kb:priority a owl:ObjectProperty ;
+    rdfs:label "priority"@en ;
+    skos:definition "Eisenhower quadrant of a todo."@en ;
+    rdfs:domain kb:Todo ;
+    rdfs:range kb:Priority .
+
+kb:due a owl:DatatypeProperty ;
+    rdfs:label "due"@en ;
+    skos:definition "Date the todo is planned for or due by."@en ;
+    rdfs:domain kb:Todo ;
+    rdfs:range xsd:date .
+
+kb:lowEffort a owl:DatatypeProperty ;
+    rdfs:label "low effort"@en ;
+    skos:definition "True when a todo takes only minutes and should be done right away (GTD two-minute rule)."@en ;
+    rdfs:domain kb:Todo ;
+    rdfs:range xsd:boolean .
+
+#################################################################
+#  Decision
+#################################################################
+
+kb:statement a owl:DatatypeProperty ;
+    rdfs:label "statement"@en ;
+    skos:definition "What was decided, in the decider's own words."@en ;
+    rdfs:domain kb:Decision ;
+    rdfs:range xsd:string .
+
+kb:decidedBy a owl:ObjectProperty ;
+    rdfs:label "decided by"@en ;
+    rdfs:subPropertyOf prov:wasAttributedTo ;
+    skos:definition "Who made the decision."@en ;
+    rdfs:domain kb:Decision ;
+    rdfs:range kb:Person .
+
+kb:decidedOn a owl:DatatypeProperty ;
+    rdfs:label "decided on"@en ;
+    rdfs:subPropertyOf prov:generatedAtTime ;
+    skos:definition "When the decision was made."@en ;
+    rdfs:domain kb:Decision ;
+    rdfs:range xsd:date .
+
+kb:rationale a owl:DatatypeProperty ;
+    rdfs:label "rationale"@en ;
+    skos:definition "Why the decision was made: the constraints and reasons it rests on."@en ;
+    rdfs:domain kb:Decision ;
+    rdfs:range xsd:string .
+
+kb:supersedes a owl:ObjectProperty ;
+    rdfs:label "supersedes"@en ;
+    rdfs:subPropertyOf prov:wasRevisionOf ;
+    skos:definition "An earlier decision this one replaces."@en ;
+    rdfs:domain kb:Decision ;
+    rdfs:range kb:Decision .

@@ -1,0 +1,94 @@
+# kb — a slim core ontology for a personal knowledge base
+
+Namespace: `https://ns.nauta.be/kb#` · prefix `kb:` · version 0.1 · licence [CC BY 4.0](LICENSE)
+
+A small vocabulary for giving a personal, LLM-maintained knowledge base of markdown files some
+structure: **people, organisations, projects, conversations, messages, events, todos and
+decisions**, with provenance throughout, so that "why is this on my list?" always has an answer.
+
+It is published **as inspiration**. Copy it, adapt it, extend it under your own namespace.
+Nothing here needs to resolve for your own knowledge base to work.
+
+## Design principles
+
+- **Reuse first, slim core.** Classes are subclasses of FOAF, schema.org, W3C ORG, SIOC,
+  ActivityStreams and PROV-O; `kb:` only adds the glue those vocabularies lack.
+- **Types live in frontmatter.** Each markdown file declares `type:` and links by id, so a search
+  index with metadata filters can use the model before any RDF is produced.
+- **One conversation class, typed by channel.** Email, meetings (with transcripts), messaging,
+  calls and AI chats are all `kb:Conversation` with a `kb:channel`, not five classes.
+- **Todos stay lines on a board.** Each line gets a stable block id so decisions, messages and
+  projects can point at it.
+- **Provenance everywhere.** Todos and decisions point back with `kb:source` to the
+  conversation or message they came from.
+- **Controlled values as SKOS.** Channels, Eisenhower priorities, relations to the owner and
+  statuses are concept schemes you can extend.
+- **Publish the model, never the data.** Instance data lives under a private base URI.
+
+## Classes
+
+| Class | Builds on | For |
+|---|---|---|
+| `kb:Person` | `foaf:Person`, `schema:Person` | you, your people, public figures (`kb:relation`) |
+| `kb:Organisation` | `org:Organization` | companies, institutions, teams |
+| `kb:Membership` | `org:Membership` | a person's role in an organisation over time |
+| `kb:Project` | `schema:Project` (+ `doap:Project`) | projects and ongoing areas |
+| `kb:Conversation` | `sioc:Thread` | an exchange on one `kb:channel` |
+| `kb:Message` | `sioc:Post`, `as:Note` | one contribution to a conversation |
+| `kb:Event` | `schema:Event` | calendar items (pointer via `kb:externalId`) |
+| `kb:Todo` | `schema:Action` | a board line with `kb:priority`, `kb:due`, `schema:actionStatus` |
+| `kb:Decision` | `prov:Entity` | what was decided, by whom, when, why, what it supersedes |
+| `kb:Topic` | `skos:Concept` | subjects, instead of free-form tags |
+
+Full documentation: <https://ns.nauta.be/kb/> · Turtle: [`kb.ttl`](kb.ttl)
+
+## In markdown
+
+```yaml
+---
+type: decision
+title: Freeze the API contract before code generation
+statement: The API contract is frozen before code generation starts.
+decidedBy: [person/alex-janssen, person/sam-peeters]
+decidedOn: 2026-12-18
+status: decided
+about: [project/data-bridge]
+source: conversation/2026-12-18-design-review
+---
+```
+
+A todo line on a board:
+
+```markdown
+- [ ] Publish the frozen OpenAPI contract #important (due 2026-12-22) @project/data-bridge ^t-20261218-a1b2
+```
+
+`#important` → `kb:priority`, `[ ]` / `[~]` / `[x]` → `schema:actionStatus`, `(due …)` → `kb:due`,
+`@…` → `kb:partOf`, `^t-…` → the todo's stable id.
+
+The same example as RDF is in [`examples/example.ttl`](examples/example.ttl) (fictional people).
+
+## Validation
+
+[`shapes/kb-shapes.ttl`](shapes/kb-shapes.ttl) holds minimal SHACL shapes per class.
+`./build.sh` regenerates the HTML docs with [pyLODE](https://github.com/RDFLib/pyLODE) and
+validates the example (needs `pip install rdflib pyshacl pylode`).
+
+Tip: validate with RDFS inference **off**. The `rdfs:range` axioms would otherwise make any
+value "valid" by inferring its type.
+
+## Adapting it
+
+1. Fork, then replace the namespace with your own (one search-and-replace on `https://ns.nauta.be/kb`).
+2. Extend the SKOS schemes (channels, priorities, relations, statuses) with your own values.
+3. Add modules on top rather than growing the core, e.g. journal, goals, recipes or health
+   observations in a namespace of their own that imports `kb:`.
+4. Tighten the SHACL shapes as your own knowledge base settles.
+
+## Roadmap
+
+Phase 2 candidates: Place, Document, Procedure, Recipe, LearningSession, Observation.
+
+## Licence
+
+© 2026 Barry Nauta. Licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).

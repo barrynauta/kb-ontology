@@ -1,0 +1,59 @@
+@prefix kb:     <https://ns.nauta.be/kb#> .
+@prefix kbsh:   <https://ns.nauta.be/kb/shapes#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix org:    <http://www.w3.org/ns/org#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# Minimal SHACL shapes: the fields each type needs to be useful.
+# Start strict on few fields; add more as your own KB settles.
+
+kbsh:PersonShape a sh:NodeShape ;
+    sh:targetClass kb:Person ;
+    sh:property [ sh:path foaf:name ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kb:relation ; sh:maxCount 1 ; sh:class kb:Relation ] .
+
+kbsh:OrganisationShape a sh:NodeShape ;
+    sh:targetClass kb:Organisation ;
+    sh:property [ sh:path foaf:name ; sh:minCount 1 ] .
+
+kbsh:MembershipShape a sh:NodeShape ;
+    sh:targetClass kb:Membership ;
+    sh:property [ sh:path org:member ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kb:Person ] ;
+    sh:property [ sh:path org:organization ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kb:Organisation ] .
+
+kbsh:ProjectShape a sh:NodeShape ;
+    sh:targetClass kb:Project ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path kb:status ; sh:maxCount 1 ; sh:class kb:Status ] .
+
+kbsh:ConversationShape a sh:NodeShape ;
+    sh:targetClass kb:Conversation ;
+    sh:property [ sh:path kb:channel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kb:Channel ] ;
+    sh:property [ sh:path kb:participant ; sh:minCount 1 ; sh:class kb:Person ] .
+
+kbsh:MessageShape a sh:NodeShape ;
+    sh:targetClass kb:Message ;
+    sh:property [ sh:path kb:partOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kb:Conversation ] ;
+    sh:property [ sh:path kb:sent ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
+
+kbsh:EventShape a sh:NodeShape ;
+    sh:targetClass kb:Event ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+kbsh:TodoShape a sh:NodeShape ;
+    sh:targetClass kb:Todo ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path kb:priority ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kb:Priority ] ;
+    sh:property [ sh:path schema:actionStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( schema:PotentialActionStatus schema:ActiveActionStatus schema:CompletedActionStatus ) ] ;
+    sh:property [ sh:path kb:due ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+
+kbsh:DecisionShape a sh:NodeShape ;
+    sh:targetClass kb:Decision ;
+    sh:property [ sh:path kb:statement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path kb:decidedBy ; sh:minCount 1 ; sh:class kb:Person ] ;
+    sh:property [ sh:path kb:decidedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path kb:supersedes ; sh:class kb:Decision ] .
