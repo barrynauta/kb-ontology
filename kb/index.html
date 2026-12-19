@@ -380,13 +380,61 @@
     <script id="schema.org" type="application/ld+json">
 [
   {
+    "@id": "https://ns.nauta.be/kb#Priorities",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Priorities (Eisenhower)"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb#Relations",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Relations to the owner"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb#Statuses",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Statuses"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb#Channels",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Channels"
+      }
+    ]
+  },
+  {
     "@id": "https://ns.nauta.be/kb",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/creator": [
       {
-        "@id": "_:n42fda6ac87fb469db746257568a92aa3b1"
+        "@id": "_:n18da458ac1f048508c85a8db6866b5dfb1"
       }
     ],
     "https://schema.org/dateCreated": [
@@ -420,58 +468,10 @@
     ]
   },
   {
-    "@id": "_:n42fda6ac87fb469db746257568a92aa3b1",
+    "@id": "_:n18da458ac1f048508c85a8db6866b5dfb1",
     "https://schema.org/name": [
       {
         "@value": "Barry Nauta"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#Statuses",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Statuses"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#Priorities",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Priorities (Eisenhower)"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#Channels",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Channels"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#Relations",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Relations to the owner"
       }
     ]
   }
@@ -541,14 +541,22 @@
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionIRI" title="The property that identifies the version IRI of an ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Iri</a>
             </dt>
             <dd>
-              <a href="https://ns.nauta.be/kb/0.1">https://ns.nauta.be/kb/0.1</a>
+              <a href="https://ns.nauta.be/kb/0.2">https://ns.nauta.be/kb/0.2</a>
             </dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionInfo" title="The annotation property that provides version information for an ontology or another OWL construct. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Info</a>
             </dt>
-            <dd><p>0.1</p></dd>
+            <dd><p>0.2</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="http://www.w3.org/2002/07/owl#priorVersion" title="The annotation property that indicates the predecessor ontology of a given ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Prior Version</a>
+            </dt>
+            <dd>
+              <a href="https://ns.nauta.be/kb/0.1">https://ns.nauta.be/kb/0.1</a>
+            </dd>
           </div>
           <div>
             <dt>
@@ -582,6 +590,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             <dd>
               <a href="https://ns.nauta.be/kb.ttl">https://ns.nauta.be/kb.ttl</a>
             </dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#changeNote" title="A note about a modification to a concept. Defined in None">Change Note</a>
+            </dt>
+            <dd><p>0.2 (19 Dec 2026): kb:priority is optional; a todo without one is unsorted. The priorities carry their Eisenhower quadrant (skos:notation Q1 to Q4) and board tag (skos:altLabel).</p></dd>
           </div>
         </dl>
       </div>
@@ -1154,7 +1168,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>An Eisenhower-matrix quadrant for a todo.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>There is no concept for unsorted: a todo without a kb:priority is unsorted, a state left by triage rather than a value to set.</p></li>
+                  <li><p>An Eisenhower-matrix quadrant for a todo.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1411,7 +1430,7 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               </th>
               <td>
                 <ul class="pylodelitlist">
-                  <li><p>Status uses schema:actionStatus (PotentialActionStatus, ActiveActionStatus, CompletedActionStatus). Each line carries a stable block id so other resources can refer to it.</p></li>
+                  <li><p>Status uses schema:actionStatus (PotentialActionStatus, ActiveActionStatus, CompletedActionStatus). Each line carries a stable block id so other resources can refer to it. Only a name and a status are required: kb:priority, kb:due, a project (kb:partOf) and a source (kb:source) are optional, and a todo without a priority is unsorted until it is triaged.</p></li>
                   <li><p>An action the owner intends to take, kept as a line on a todo board.</p></li>
                 </ul>
               </td>
@@ -1992,7 +2011,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Eisenhower quadrant of a todo.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Optional. A todo without a priority is unsorted: captured but not yet triaged into a quadrant.</p></li>
+                  <li><p>Eisenhower quadrant of a todo.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>

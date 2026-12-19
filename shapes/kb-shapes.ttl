@@ -46,7 +46,8 @@ kbsh:EventShape a sh:NodeShape ;
 kbsh:TodoShape a sh:NodeShape ;
     sh:targetClass kb:Todo ;
     sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
-    sh:property [ sh:path kb:priority ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kb:Priority ] ;
+    # Priority is optional: a todo without one is 'unsorted' until it is triaged.
+    sh:property [ sh:path kb:priority ; sh:maxCount 1 ; sh:class kb:Priority ] ;
     sh:property [ sh:path schema:actionStatus ; sh:minCount 1 ; sh:maxCount 1 ;
                   sh:in ( schema:PotentialActionStatus schema:ActiveActionStatus schema:CompletedActionStatus ) ] ;
     sh:property [ sh:path kb:due ; sh:maxCount 1 ; sh:datatype xsd:date ] .
