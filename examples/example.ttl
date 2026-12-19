@@ -1,0 +1,80 @@
+@prefix kb:      <https://ns.nauta.be/kb#> .
+@prefix person: <https://example.org/kb/person/> .
+@prefix organisation: <https://example.org/kb/organisation/> .
+@prefix membership: <https://example.org/kb/membership/> .
+@prefix project: <https://example.org/kb/project/> .
+@prefix event: <https://example.org/kb/event/> .
+@prefix conversation: <https://example.org/kb/conversation/> .
+@prefix message: <https://example.org/kb/message/> .
+@prefix decision: <https://example.org/kb/decision/> .
+@prefix todo: <https://example.org/kb/todo/> .
+@prefix schema:  <https://schema.org/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix org:     <http://www.w3.org/ns/org#> .
+@prefix doap:    <http://usefulinc.com/ns/doap#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# A fictional example. Instance data lives under your own private base (here example.org);
+# only the kb: vocabulary is shared.
+
+person:alex-janssen a kb:Person ;
+    foaf:name "Alex Janssen" ;
+    kb:relation kb:self ;
+    kb:membership membership:alex-acme .
+
+person:sam-peeters a kb:Person ;
+    foaf:name "Sam Peeters" ;
+    kb:relation kb:colleague .
+
+organisation:acme a kb:Organisation ;
+    foaf:name "Acme Data Cooperative" .
+
+membership:alex-acme a kb:Membership ;
+    org:member person:alex-janssen ;
+    org:organization organisation:acme ;
+    org:role [ a org:Role ; schema:name "Solution architect" ] ;
+    kb:inProject project:data-bridge .
+
+project:data-bridge a kb:Project , doap:Project ;
+    schema:name "Data Bridge" ;
+    kb:status kb:active ;
+    kb:board "work" ;
+    kb:organisation organisation:acme .
+
+event:2026-12-18-design-review a kb:Event ;
+    schema:name "Data Bridge design review" ;
+    schema:startDate "2026-12-18T10:00:00+01:00"^^xsd:dateTime ;
+    schema:endDate "2026-12-18T11:00:00+01:00"^^xsd:dateTime ;
+    kb:participant person:alex-janssen , person:sam-peeters ;
+    kb:externalId "calendar-event-8f3a" .
+
+conversation:2026-12-18-design-review a kb:Conversation ;
+    kb:channel kb:meeting ;
+    kb:event event:2026-12-18-design-review ;
+    kb:participant person:alex-janssen , person:sam-peeters ;
+    kb:about project:data-bridge .
+
+message:2026-12-18-design-review-t42 a kb:Message ;
+    kb:partOf conversation:2026-12-18-design-review ;
+    kb:from person:sam-peeters ;
+    kb:sent "2026-12-18T10:41:00+01:00"^^xsd:dateTime ;
+    schema:text "Let's freeze the API contract before anyone writes code." .
+
+decision:freeze-api-contract a kb:Decision ;
+    kb:statement "The API contract is frozen before code generation starts." ;
+    kb:decidedBy person:alex-janssen , person:sam-peeters ;
+    kb:decidedOn "2026-12-18"^^xsd:date ;
+    kb:rationale "Code generated against a moving contract had to be redone twice." ;
+    kb:status kb:decided ;
+    kb:about project:data-bridge ;
+    kb:source message:2026-12-18-design-review-t42 .
+
+todo:t-20261218-a1b2 a kb:Todo ;
+    schema:name "Publish the frozen OpenAPI contract" ;
+    schema:actionStatus schema:PotentialActionStatus ;
+    kb:priority kb:important ;
+    kb:due "2026-12-22"^^xsd:date ;
+    kb:board "work" ;
+    kb:partOf project:data-bridge ;
+    kb:source decision:freeze-api-contract ;
+    kb:capturedVia "chat" .
