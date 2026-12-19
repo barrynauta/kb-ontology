@@ -78,3 +78,9 @@ todo:t-20261218-a1b2 a kb:Todo ;
     kb:partOf project:data-bridge ;
     kb:source decision:freeze-api-contract ;
     kb:capturedVia "chat" .
+
+# An unsorted todo: no priority, project or source, captured and not yet triaged.
+todo:t-20261219-c3d4 a kb:Todo ;
+    schema:name "Replace the bike lights" ;
+    schema:actionStatus schema:PotentialActionStatus ;
+    kb:board "personal" .
