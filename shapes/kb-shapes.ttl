@@ -5,6 +5,8 @@
 @prefix foaf:   <http://xmlns.com/foaf/0.1/> .
 @prefix org:    <http://www.w3.org/ns/org#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 
 # Minimal SHACL shapes: the fields each type needs to be useful.
 # Start strict on few fields; add more as your own KB settles.
@@ -58,3 +60,45 @@ kbsh:DecisionShape a sh:NodeShape ;
     sh:property [ sh:path kb:decidedBy ; sh:minCount 1 ; sh:class kb:Person ] ;
     sh:property [ sh:path kb:decidedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
     sh:property [ sh:path kb:supersedes ; sh:class kb:Decision ] .
+
+kbsh:TripShape a sh:NodeShape ;
+    sh:targetClass kb:Trip ;
+    # A trip is also a kb:Event, so EventShape asks for a name and a start date.
+    sh:property [ sh:path schema:endDate ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:location ; sh:minCount 1 ; sh:class kb:Place ] ;
+    sh:property [ sh:path kb:participant ; sh:class kb:Person ] .
+
+kbsh:PlaceShape a sh:NodeShape ;
+    sh:targetClass kb:Place ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:containedInPlace ; sh:maxCount 1 ; sh:class kb:Place ] .
+
+kbsh:DocumentShape a sh:NodeShape ;
+    sh:targetClass kb:Document ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path kb:documentKind ; sh:maxCount 1 ; sh:class kb:DocumentKind ] .
+
+kbsh:CommitmentShape a sh:NodeShape ;
+    sh:targetClass kb:Commitment ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path kb:promisedBy ; sh:minCount 1 ; sh:class kb:Person ] ;
+    sh:property [ sh:path kb:due ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path kb:status ; sh:maxCount 1 ;
+                  sh:in ( kb:active kb:kept kb:missed kb:dropped ) ] .
+
+kbsh:IdeaShape a sh:NodeShape ;
+    sh:targetClass kb:Idea ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path kb:status ; sh:maxCount 1 ;
+                  sh:in ( kb:idea kb:explored kb:promoted kb:dropped ) ] ;
+    sh:property [ sh:path kb:becameProject ; sh:maxCount 1 ; sh:class kb:Project ] .
+
+kbsh:ActivityShape a sh:NodeShape ;
+    sh:targetClass kb:Activity ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ] ;
+    sh:property [ sh:path prov:startedAtTime ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
+
+kbsh:TopicShape a sh:NodeShape ;
+    sh:targetClass kb:Topic ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] .

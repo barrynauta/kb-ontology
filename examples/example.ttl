@@ -8,6 +8,17 @@
 @prefix message: <https://example.org/kb/message/> .
 @prefix decision: <https://example.org/kb/decision/> .
 @prefix todo: <https://example.org/kb/todo/> .
+@prefix trip: <https://example.org/kb/trip/> .
+@prefix place: <https://example.org/kb/place/> .
+@prefix document: <https://example.org/kb/document/> .
+@prefix note: <https://example.org/kb/note/> .
+@prefix commitment: <https://example.org/kb/commitment/> .
+@prefix idea: <https://example.org/kb/idea/> .
+@prefix activity: <https://example.org/kb/activity/> .
+@prefix topic: <https://example.org/kb/topic/> .
+@prefix agent: <https://example.org/kb/agent/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix schema:  <https://schema.org/> .
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 @prefix org:     <http://www.w3.org/ns/org#> .
@@ -84,3 +95,72 @@ todo:t-20261219-c3d4 a kb:Todo ;
     schema:name "Replace the bike lights" ;
     schema:actionStatus schema:PotentialActionStatus ;
     kb:board "personal" .
+
+# 0.3: a trip with its places, the evidence it was derived from, and who came along.
+person:robin-claes a kb:Person ;
+    foaf:name "Robin Claes" ;
+    kb:relation kb:partner .
+
+place:portugal a kb:Place ; schema:name "Portugal" .
+place:porto a kb:Place ; schema:name "Porto" ; schema:containedInPlace place:portugal .
+place:douro-valley a kb:Place ; schema:name "Douro Valley" ; schema:containedInPlace place:portugal .
+
+trip:2026-05-porto a kb:Trip ;
+    schema:name "Porto and the Douro" ;
+    schema:startDate "2026-05-14"^^xsd:date ;
+    schema:endDate "2026-05-18"^^xsd:date ;
+    schema:location place:porto , place:douro-valley ;
+    kb:participant person:alex-janssen , person:robin-claes ;
+    kb:source document:photo-locations .
+
+# Documents and the owner's own notes.
+document:photo-locations a kb:Document ;
+    schema:name "Photo locations per day (export)" ;
+    kb:documentKind kb:reference .
+
+document:data-bridge-architecture a kb:Document ;
+    schema:name "Data Bridge architecture description" ;
+    kb:documentKind kb:architecture ;
+    kb:about project:data-bridge .
+
+note:2026-12-19-agentic-attack-tools a kb:Note ;
+    schema:name "What agentic attack tools mean for our API gateway" ;
+    kb:about topic:agentic-attack-tools ;
+    kb:capturedVia "phone" .
+
+# A topic with a file of its own.
+topic:agentic-attack-tools a kb:Topic ;
+    skos:prefLabel "agentic attack tools"@en ;
+    skos:definition "Autonomous AI agents used to find and exploit weaknesses in systems."@en ;
+    skos:related topic:api-security .
+topic:api-security a kb:Topic ; skos:prefLabel "API security"@en .
+
+# Someone else's promise, found in a meeting.
+commitment:sam-shares-test-plan a kb:Commitment ;
+    schema:name "Share the Data Bridge test plan" ;
+    kb:promisedBy person:sam-peeters ;
+    kb:promisedTo person:alex-janssen ;
+    kb:due "2026-12-21"^^xsd:date ;
+    kb:status kb:active ;
+    kb:source conversation:2026-12-18-design-review .
+
+# An idea that became a project.
+idea:shared-api-contracts a kb:Idea ;
+    schema:name "One shared place for all API contracts" ;
+    kb:status kb:promoted ;
+    kb:becameProject project:data-bridge .
+
+# Work done by an assistant, and a handoff to a later session.
+agent:assistant a prov:SoftwareAgent ; schema:name "Coding assistant" .
+
+activity:2026-12-19-publish-contract a kb:Activity ;
+    schema:name "Published the frozen OpenAPI contract" ;
+    prov:wasAssociatedWith agent:assistant ;
+    prov:startedAtTime "2026-12-19T14:05:00+01:00"^^xsd:dateTime ;
+    prov:generated document:data-bridge-architecture .
+
+activity:2026-12-19-handoff-tests a kb:Activity ;
+    schema:name "Handoff: write the contract tests" ;
+    prov:wasAssociatedWith agent:assistant ;
+    prov:startedAtTime "2026-12-19T18:30:00+01:00"^^xsd:dateTime ;
+    kb:status kb:paused .

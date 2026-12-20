@@ -20,20 +20,22 @@
 
 <https://ns.nauta.be/kb>
     a owl:Ontology ;
-    owl:versionIRI <https://ns.nauta.be/kb/0.2> ;
-    owl:versionInfo "0.2" ;
-    owl:priorVersion <https://ns.nauta.be/kb/0.1> ;
+    owl:versionIRI <https://ns.nauta.be/kb/0.3> ;
+    owl:versionInfo "0.3" ;
+    owl:priorVersion <https://ns.nauta.be/kb/0.2> ;
+    skos:changeNote "0.3 (20 Dec 2026): documents and notes (kb:Document, kb:Note, kb:DocumentKinds), commitments (kb:Commitment), activities such as work log entries and handoffs (kb:Activity), ideas (kb:Idea, kb:becameProject), topics with their own file, trips and places (kb:Trip, kb:Place). kb:due also applies to commitments. New statuses: explored, promoted, dropped, kept, missed."@en ;
     skos:changeNote "0.2 (19 Dec 2026): kb:priority is optional; a todo without one is unsorted. The priorities carry their Eisenhower quadrant (skos:notation Q1 to Q4) and board tag (skos:altLabel)."@en ;
     dcterms:title "KB - a slim core ontology for a personal knowledge base"@en ;
     dcterms:description """A small core vocabulary for structuring a personal, LLM-maintained
 knowledge base of markdown files: people, organisations, projects, conversations,
-messages, events, todos and decisions, with provenance throughout.
+messages, events and trips, places, documents and notes, todos, commitments, decisions,
+ideas and the activities that produced them, with provenance throughout.
 It reuses FOAF, schema.org, W3C ORG, SIOC, ActivityStreams, PROV-O, SKOS and Dublin Core
 and only adds the glue terms those vocabularies lack. It is published as inspiration:
 copy it, adapt it, extend it under your own namespace."""@en ;
     dcterms:creator [ a foaf:Person ; foaf:name "Barry Nauta" ] ;
     dcterms:created "2026-12-19"^^xsd:date ;
-    dcterms:modified "2026-12-19"^^xsd:date ;
+    dcterms:modified "2026-12-20"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "kb" ;
     vann:preferredNamespaceUri "https://ns.nauta.be/kb#" ;
@@ -99,7 +101,50 @@ kb:Decision a owl:Class ;
 kb:Topic a owl:Class ;
     rdfs:label "Topic"@en ;
     rdfs:subClassOf skos:Concept ;
-    skos:definition "A subject used to classify items, managed as a SKOS concept scheme instead of free-form tags."@en .
+    skos:definition "A subject used to classify items, managed as a SKOS concept scheme instead of free-form tags."@en ;
+    rdfs:comment "A topic that deserves more than a tag gets a file of its own: skos:prefLabel, skos:definition, kb:source for where the definition comes from, and skos:related or skos:broader to other topics. Items point at it with kb:about."@en .
+
+kb:Trip a owl:Class ;
+    rdfs:label "Trip"@en ;
+    rdfs:subClassOf kb:Event , schema:Trip ;
+    skos:definition "A journey of one or more days away from home: when (schema:startDate, schema:endDate), where (schema:location, one or more kb:Place) and with whom (kb:participant)."@en ;
+    rdfs:comment "Point with kb:source to the evidence the dates and places come from, such as a calendar, photo locations or a booking."@en .
+
+kb:Place a owl:Class ;
+    rdfs:label "Place"@en ;
+    rdfs:subClassOf schema:Place ;
+    skos:definition "A named location: a city, region, venue or address."@en ;
+    rdfs:comment "Nest places with schema:containedInPlace (a town in a region in a country). Coordinates, when known, go in schema:geo."@en .
+
+kb:Document a owl:Class ;
+    rdfs:label "Document"@en ;
+    rdfs:subClassOf schema:CreativeWork , foaf:Document ;
+    skos:definition "A written work kept in the knowledge base: a reference text, an architecture description, a contract, a sprint report, a manual, a piece of legislation."@en ;
+    rdfs:comment "Typed by kb:documentKind rather than by subclass, as conversations are by channel. The owner's own writing is the subclass kb:Note."@en .
+
+kb:Note a owl:Class ;
+    rdfs:label "Note"@en ;
+    rdfs:subClassOf kb:Document ;
+    skos:definition "A piece of the owner's own writing: a thought, a summary, a captured fact, a write-up."@en ;
+    rdfs:comment "Notes are the default for anything the owner writes that is not a decision, idea or todo. Link what a note is about with kb:about and where it came from with kb:source."@en .
+
+kb:Commitment a owl:Class ;
+    rdfs:label "Commitment"@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "A promise someone made, to the owner or by the owner, with a date by which it should be kept."@en ;
+    rdfs:comment "Usually found in a meeting or mail (kb:source). Open while it has kb:status kb:active; it ends as kb:kept, kb:missed or kb:dropped. Unlike a todo it can be someone else's promise."@en .
+
+kb:Idea a owl:Class ;
+    rdfs:label "Idea"@en ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "Something worth doing or building that is not a project yet."@en ;
+    rdfs:comment "Lifecycle through kb:status: kb:idea, then kb:explored, then kb:promoted (it became a project, see kb:becameProject) or kb:dropped."@en .
+
+kb:Activity a owl:Class ;
+    rdfs:label "Activity"@en ;
+    rdfs:subClassOf prov:Activity ;
+    skos:definition "A piece of work that changed something in the knowledge base or the owner's tools: a work log entry, a working session, a handoff to a later session."@en ;
+    rdfs:comment "Who did it with prov:wasAssociatedWith (a person or an agent), when with prov:startedAtTime and prov:endedAtTime, what it produced or changed with prov:generated. A handoff is an activity left with kb:status kb:paused; the session that continues it points back with prov:wasInformedBy and the handoff becomes kb:done."@en .
 
 #################################################################
 #  Controlled values (SKOS concept schemes)
@@ -156,7 +201,7 @@ kb:publicFigure a kb:Relation ; skos:inScheme kb:Relations ; skos:prefLabel "pub
 kb:Status a owl:Class ;
     rdfs:label "Status"@en ;
     rdfs:subClassOf skos:Concept ;
-    skos:definition "Lifecycle state of a project or decision."@en .
+    skos:definition "Lifecycle state of a project, decision, idea, commitment or activity."@en .
 
 kb:Statuses a skos:ConceptScheme ; rdfs:label "Statuses"@en .
 kb:idea     a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "idea"@en .
@@ -166,6 +211,34 @@ kb:paused   a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "paused"@en
 kb:decided  a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "decided"@en .
 kb:done     a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "done"@en .
 kb:revoked  a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "revoked"@en .
+kb:explored a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "explored"@en ;
+    skos:scopeNote "For ideas: looked into, not yet promoted or dropped."@en .
+kb:promoted a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "promoted"@en ;
+    skos:scopeNote "For ideas: it became a project (kb:becameProject)."@en .
+kb:dropped  a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "dropped"@en ;
+    skos:scopeNote "For ideas and commitments: no longer pursued, by choice."@en .
+kb:kept     a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "kept"@en ;
+    skos:scopeNote "For commitments: done by the date promised."@en .
+kb:missed   a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "missed"@en ;
+    skos:scopeNote "For commitments: the date passed without it being done."@en .
+
+kb:DocumentKind a owl:Class ;
+    rdfs:label "Document kind"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "What sort of written work a document is."@en .
+
+kb:DocumentKinds a skos:ConceptScheme ; rdfs:label "Document kinds"@en .
+kb:reference    a kb:DocumentKind ; skos:inScheme kb:DocumentKinds ; skos:prefLabel "reference"@en ;
+    skos:definition "Background material written by others: a framework, standard or book."@en .
+kb:architecture a kb:DocumentKind ; skos:inScheme kb:DocumentKinds ; skos:prefLabel "architecture"@en .
+kb:contract     a kb:DocumentKind ; skos:inScheme kb:DocumentKinds ; skos:prefLabel "contract"@en ;
+    skos:altLabel "tender"@en .
+kb:sprint       a kb:DocumentKind ; skos:inScheme kb:DocumentKinds ; skos:prefLabel "sprint"@en ;
+    skos:definition "A sprint output or activity report."@en .
+kb:manual       a kb:DocumentKind ; skos:inScheme kb:DocumentKinds ; skos:prefLabel "manual"@en ;
+    skos:altLabel "guide"@en , "procedure"@en .
+kb:legislation  a kb:DocumentKind ; skos:inScheme kb:DocumentKinds ; skos:prefLabel "legislation"@en ;
+    skos:altLabel "policy"@en .
 
 #################################################################
 #  Cross-cutting properties
@@ -230,7 +303,7 @@ kb:inProject a owl:ObjectProperty ;
 
 kb:status a owl:ObjectProperty ;
     rdfs:label "status"@en ;
-    skos:definition "Lifecycle state of a project or decision."@en ;
+    skos:definition "Lifecycle state of a project, decision, idea, commitment or activity."@en ;
     rdfs:range kb:Status .
 
 kb:board a owl:DatatypeProperty ;
@@ -256,7 +329,7 @@ kb:channel a owl:ObjectProperty ;
 
 kb:participant a owl:ObjectProperty ;
     rdfs:label "participant"@en ;
-    skos:definition "A person who took part in a conversation or event."@en ;
+    skos:definition "A person who took part in a conversation, event or trip."@en ;
     rdfs:range kb:Person .
 
 kb:event a owl:ObjectProperty ;
@@ -298,8 +371,8 @@ kb:priority a owl:ObjectProperty ;
 
 kb:due a owl:DatatypeProperty ;
     rdfs:label "due"@en ;
-    skos:definition "Date the todo is planned for or due by."@en ;
-    rdfs:domain kb:Todo ;
+    skos:definition "Date a todo is planned for, or a commitment is due by."@en ;
+    rdfs:comment "No rdfs:domain since 0.3: it applies to kb:Todo and kb:Commitment."@en ;
     rdfs:range xsd:date .
 
 kb:lowEffort a owl:DatatypeProperty ;
@@ -344,3 +417,40 @@ kb:supersedes a owl:ObjectProperty ;
     skos:definition "An earlier decision this one replaces."@en ;
     rdfs:domain kb:Decision ;
     rdfs:range kb:Decision .
+
+#################################################################
+#  Document
+#################################################################
+
+kb:documentKind a owl:ObjectProperty ;
+    rdfs:label "document kind"@en ;
+    skos:definition "What sort of written work a document is."@en ;
+    rdfs:domain kb:Document ;
+    rdfs:range kb:DocumentKind .
+
+#################################################################
+#  Commitment
+#################################################################
+
+kb:promisedBy a owl:ObjectProperty ;
+    rdfs:label "promised by"@en ;
+    rdfs:subPropertyOf prov:wasAttributedTo ;
+    skos:definition "Who made the promise."@en ;
+    rdfs:domain kb:Commitment ;
+    rdfs:range kb:Person .
+
+kb:promisedTo a owl:ObjectProperty ;
+    rdfs:label "promised to"@en ;
+    skos:definition "Who the promise was made to."@en ;
+    rdfs:domain kb:Commitment ;
+    rdfs:range kb:Person .
+
+#################################################################
+#  Idea
+#################################################################
+
+kb:becameProject a owl:ObjectProperty ;
+    rdfs:label "became project"@en ;
+    skos:definition "The project an idea was promoted into."@en ;
+    rdfs:domain kb:Idea ;
+    rdfs:range kb:Project .
