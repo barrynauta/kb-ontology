@@ -380,6 +380,90 @@
     <script id="schema.org" type="application/ld+json">
 [
   {
+    "@id": "https://ns.nauta.be/kb#Channels",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Channels"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/creator": [
+      {
+        "@id": "_:n54b7f7066b684c8d96b2bd220fd61361b1"
+      }
+    ],
+    "https://schema.org/dateCreated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-19"
+      }
+    ],
+    "https://schema.org/dateModified": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-20"
+      }
+    ],
+    "https://schema.org/description": [
+      {
+        "@language": "en",
+        "@value": "A small core vocabulary for structuring a personal, LLM-maintained\nknowledge base of markdown files: people, organisations, projects, conversations,\nmessages, events and trips, places, documents and notes, todos, commitments, decisions,\nideas and the activities that produced them, with provenance throughout.\nIt reuses FOAF, schema.org, W3C ORG, SIOC, ActivityStreams, PROV-O, SKOS and Dublin Core\nand only adds the glue terms those vocabularies lack. It is published as inspiration:\ncopy it, adapt it, extend it under your own namespace."
+      }
+    ],
+    "https://schema.org/license": [
+      {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "KB - a slim core ontology for a personal knowledge base"
+      }
+    ]
+  },
+  {
+    "@id": "_:n54b7f7066b684c8d96b2bd220fd61361b1",
+    "https://schema.org/name": [
+      {
+        "@value": "Barry Nauta"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb#Statuses",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Statuses"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb#DocumentKinds",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Document kinds"
+      }
+    ]
+  },
+  {
     "@id": "https://ns.nauta.be/kb#Priorities",
     "@type": [
       "https://schema.org/DefinedTermSet"
@@ -402,78 +486,6 @@
         "@value": "Relations to the owner"
       }
     ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#Statuses",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Statuses"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#Channels",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Channels"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/creator": [
-      {
-        "@id": "_:n18da458ac1f048508c85a8db6866b5dfb1"
-      }
-    ],
-    "https://schema.org/dateCreated": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-19"
-      }
-    ],
-    "https://schema.org/dateModified": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-19"
-      }
-    ],
-    "https://schema.org/description": [
-      {
-        "@language": "en",
-        "@value": "A small core vocabulary for structuring a personal, LLM-maintained\nknowledge base of markdown files: people, organisations, projects, conversations,\nmessages, events, todos and decisions, with provenance throughout.\nIt reuses FOAF, schema.org, W3C ORG, SIOC, ActivityStreams, PROV-O, SKOS and Dublin Core\nand only adds the glue terms those vocabularies lack. It is published as inspiration:\ncopy it, adapt it, extend it under your own namespace."
-      }
-    ],
-    "https://schema.org/license": [
-      {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
-      }
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "KB - a slim core ontology for a personal knowledge base"
-      }
-    ]
-  },
-  {
-    "@id": "_:n18da458ac1f048508c85a8db6866b5dfb1",
-    "https://schema.org/name": [
-      {
-        "@value": "Barry Nauta"
-      }
-    ]
   }
 ]
 	</script>
@@ -481,7 +493,7 @@
   <body>
     <div id="content">
       <div class="section" id="metadata">
-        <h1>KB - a slim core ontology for a personal knowledge baseChannelsPriorities (Eisenhower)Relations to the ownerStatuses</h1>
+        <h1>KB - a slim core ontology for a personal knowledge baseChannelsDocument kindsPriorities (Eisenhower)Relations to the ownerStatuses</h1>
         <h2>Metadata</h2>
         <dl>
           <div>
@@ -500,6 +512,7 @@
               <ul class="pylodelitlist">
                 <li><p>KB - a slim core ontology for a personal knowledge base</p></li>
                 <li><p>Channels</p></li>
+                <li><p>Document kinds</p></li>
                 <li><p>Priorities (Eisenhower)</p></li>
                 <li><p>Relations to the owner</p></li>
                 <li><p>Statuses</p></li>
@@ -526,7 +539,7 @@
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/modified" title="Date on which the resource was changed. Defined in DCMI Metadata Terms">Date Modified</a>
             </dt>
-            <dd><p>2026-12-19</p></dd>
+            <dd><p>2026-12-20</p></dd>
           </div>
           <div>
             <dt>
@@ -541,21 +554,21 @@
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionIRI" title="The property that identifies the version IRI of an ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Iri</a>
             </dt>
             <dd>
-              <a href="https://ns.nauta.be/kb/0.2">https://ns.nauta.be/kb/0.2</a>
+              <a href="https://ns.nauta.be/kb/0.3">https://ns.nauta.be/kb/0.3</a>
             </dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionInfo" title="The annotation property that provides version information for an ontology or another OWL construct. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Info</a>
             </dt>
-            <dd><p>0.2</p></dd>
+            <dd><p>0.3</p></dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#priorVersion" title="The annotation property that indicates the predecessor ontology of a given ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Prior Version</a>
             </dt>
             <dd>
-              <a href="https://ns.nauta.be/kb/0.1">https://ns.nauta.be/kb/0.1</a>
+              <a href="https://ns.nauta.be/kb/0.2">https://ns.nauta.be/kb/0.2</a>
             </dd>
           </div>
           <div>
@@ -578,7 +591,8 @@
             </dt>
             <dd><p>A small core vocabulary for structuring a personal, LLM-maintained
 knowledge base of markdown files: people, organisations, projects, conversations,
-messages, events, todos and decisions, with provenance throughout.
+messages, events and trips, places, documents and notes, todos, commitments, decisions,
+ideas and the activities that produced them, with provenance throughout.
 It reuses FOAF, schema.org, W3C ORG, SIOC, ActivityStreams, PROV-O, SKOS and Dublin Core
 and only adds the glue terms those vocabularies lack. It is published as inspiration:
 copy it, adapt it, extend it under your own namespace.</p></dd>
@@ -595,7 +609,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#changeNote" title="A note about a modification to a concept. Defined in None">Change Note</a>
             </dt>
-            <dd><p>0.2 (19 Dec 2026): kb:priority is optional; a todo without one is unsorted. The priorities carry their Eisenhower quadrant (skos:notation Q1 to Q4) and board tag (skos:altLabel).</p></dd>
+            <dd>
+              <ul class="pylodelitlist">
+                <li><p>0.2 (19 Dec 2026): kb:priority is optional; a todo without one is unsorted. The priorities carry their Eisenhower quadrant (skos:notation Q1 to Q4) and board tag (skos:altLabel).</p></li>
+                <li><p>0.3 (20 Dec 2026): documents and notes (kb:Document, kb:Note, kb:DocumentKinds), commitments (kb:Commitment), activities such as work log entries and handoffs (kb:Activity), ideas (kb:Idea, kb:becameProject), topics with their own file, trips and places (kb:Trip, kb:Place). kb:due also applies to commitments. New statuses: explored, promoted, dropped, kept, missed.</p></li>
+              </ul>
+            </dd>
           </div>
         </dl>
       </div>
@@ -605,7 +624,13 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
         <div class="hierarchy">
           <ul class="hierarchy">
             <li>
+              <a href="#Activity">Activity</a>
+            </li>
+            <li>
               <a href="#Channel">Channel</a>
+            </li>
+            <li>
+              <a href="#Commitment">Commitment</a>
             </li>
             <li>
               <a href="#Conversation">Conversation</a>
@@ -614,7 +639,21 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#Decision">Decision</a>
             </li>
             <li>
+              <a href="#Document">Document</a>
+              <ul class="hierarchy">
+                <li>
+                  <a href="#Note">Note</a>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="#DocumentKind">Document kind</a>
+            </li>
+            <li>
               <a href="#Event">Event</a>
+            </li>
+            <li>
+              <a href="#Idea">Idea</a>
             </li>
             <li>
               <a href="#Membership">Membership</a>
@@ -627,6 +666,9 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </li>
             <li>
               <a href="#Person">Person</a>
+            </li>
+            <li>
+              <a href="#Place">Place</a>
             </li>
             <li>
               <a href="#Priority">Priority</a>
@@ -646,9 +688,47 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             <li>
               <a href="#Topic">Topic</a>
             </li>
+            <li>
+              <a href="#Trip">Trip</a>
+            </li>
           </ul>
         </div>
         <h3 id="class-definitions">Class Definitions</h3>
+        <div class="property entity" id="Activity">
+          <h3>Activity
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#Activity</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Who did it with prov:wasAssociatedWith (a person or an agent), when with prov:startedAtTime and prov:endedAtTime, what it produced or changed with prov:generated. A handoff is an activity left with kb:status kb:paused; the session that continues it points back with prov:wasInformedBy and the handoff becomes kb:done.</p></li>
+                  <li><p>A piece of work that changed something in the knowledge base or the owner's tools: a work log entry, a working session, a handoff to a later session.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/ns/prov#Activity">Activity</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="Channel">
           <h3>Channel
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
@@ -708,6 +788,62 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
                   </li>
                   <li>
                     <a href="#messaging">messaging</a>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Commitment">
+          <h3>Commitment
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#Commitment</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Usually found in a meeting or mail (kb:source). Open while it has kb:status kb:active; it ends as kb:kept, kb:missed or kb:dropped. Unlike a todo it can be someone else's promise.</p></li>
+                  <li><p>A promise someone made, to the owner or by the owner, with a date by which it should be kept.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/ns/prov#Entity">Entity</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inDomainOf" title="Inverse of rdfs:domain. Defined in Ontology Documentation Profile">In Domain Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#promisedBy">promised by</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#promisedTo">promised to</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
                   </li>
                 </ul>
               </td>
@@ -852,6 +988,135 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </tr>
           </table>
         </div>
+        <div class="property entity" id="Document">
+          <h3>Document
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#Document</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Typed by kb:documentKind rather than by subclass, as conversations are by channel. The owner's own writing is the subclass kb:Note.</p></li>
+                  <li><p>A written work kept in the knowledge base: a reference text, an architecture description, a contract, a sprint report, a manual, a piece of legislation.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <a href="http://xmlns.com/foaf/0.1/Document">foaf:Document</a>
+                  </li>
+                  <li>
+                    <a href="https://schema.org/CreativeWork">schema:CreativeWork</a>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inDomainOf" title="Inverse of rdfs:domain. Defined in Ontology Documentation Profile">In Domain Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#documentKind">document kind</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Note">Note</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="DocumentKind">
+          <h3>Document kind
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#DocumentKind</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>What sort of written work a document is.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#Concept">Concept</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#documentKind">document kind</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/hasMember" title="None. Defined in None">Has Member</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <a href="#architecture">architecture</a>
+                  </li>
+                  <li>
+                    <a href="#contract">contract</a>
+                  </li>
+                  <li>
+                    <a href="#legislation">legislation</a>
+                  </li>
+                  <li>
+                    <a href="#manual">manual</a>
+                  </li>
+                  <li>
+                    <a href="#reference">reference</a>
+                  </li>
+                  <li>
+                    <a href="#sprint">sprint</a>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="Event">
           <h3>Event
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
@@ -889,6 +1154,63 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <td>
                 <span>
                   <a href="#event">event</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/superClassOf" title="Inverse of RDFS' subClassOf. Defined in Ontology Documentation Profile">Super Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Trip">Trip</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Idea">
+          <h3>Idea
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#Idea</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Lifecycle through kb:status: kb:idea, then kb:explored, then kb:promoted (it became a project, see kb:becameProject) or kb:dropped.</p></li>
+                  <li><p>Something worth doing or building that is not a project yet.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/ns/prov#Entity">Entity</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inDomainOf" title="Inverse of rdfs:domain. Defined in Ontology Documentation Profile">In Domain Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#becameProject">became project</a>
                   <sup class="sup-op" title="OWL Object Property">op</sup>
                 </span>
               </td>
@@ -1011,6 +1333,41 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
                     </span>
                   </li>
                 </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Note">
+          <h3>Note
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#Note</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Notes are the default for anything the owner writes that is not a decision, idea or todo. Link what a note is about with kb:about and where it came from with kb:source.</p></li>
+                  <li><p>A piece of the owner's own writing: a thought, a summary, a captured fact, a write-up.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Document">Document</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
               </td>
             </tr>
           </table>
@@ -1144,11 +1501,55 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
                   </li>
                   <li>
                     <span>
+                      <a href="#promisedBy">promised by</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#promisedTo">promised to</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
                       <a href="#to">to</a>
                       <sup class="sup-op" title="OWL Object Property">op</sup>
                     </span>
                   </li>
                 </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Place">
+          <h3>Place
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#Place</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Nest places with schema:containedInPlace (a town in a region in a country). Coordinates, when known, go in schema:geo.</p></li>
+                  <li><p>A named location: a city, region, venue or address.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <a href="https://schema.org/Place">schema:Place</a>
               </td>
             </tr>
           </table>
@@ -1266,10 +1667,20 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
                 <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
               </th>
               <td>
-                <span>
-                  <a href="#inProject">in project</a>
-                  <sup class="sup-op" title="OWL Object Property">op</sup>
-                </span>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#becameProject">became project</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#inProject">in project</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
               </td>
             </tr>
           </table>
@@ -1357,7 +1768,7 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Lifecycle state of a project or decision.</p></td>
+              <td><p>Lifecycle state of a project, decision, idea, commitment or activity.</p></td>
             </tr>
             <tr>
               <th>
@@ -1397,10 +1808,25 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
                     <a href="#done">done</a>
                   </li>
                   <li>
+                    <a href="#dropped">dropped</a>
+                  </li>
+                  <li>
+                    <a href="#explored">explored</a>
+                  </li>
+                  <li>
                     <a href="#idea">idea</a>
                   </li>
                   <li>
+                    <a href="#kept">kept</a>
+                  </li>
+                  <li>
+                    <a href="#missed">missed</a>
+                  </li>
+                  <li>
                     <a href="#paused">paused</a>
+                  </li>
+                  <li>
+                    <a href="#promoted">promoted</a>
                   </li>
                   <li>
                     <a href="#proposed">proposed</a>
@@ -1451,12 +1877,6 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
                 <ul class="pylodelitlist">
                   <li>
                     <span>
-                      <a href="#due">due</a>
-                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
-                    </span>
-                  </li>
-                  <li>
-                    <span>
                       <a href="#lowEffort">low effort</a>
                       <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
                     </span>
@@ -1487,7 +1907,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A subject used to classify items, managed as a SKOS concept scheme instead of free-form tags.</p></td>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A topic that deserves more than a tag gets a file of its own: skos:prefLabel, skos:definition, kb:source for where the definition comes from, and skos:related or skos:broader to other topics. Items point at it with kb:about.</p></li>
+                  <li><p>A subject used to classify items, managed as a SKOS concept scheme instead of free-form tags.</p></li>
+                </ul>
+              </td>
             </tr>
             <tr>
               <th>
@@ -1502,6 +1927,48 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </tr>
           </table>
         </div>
+        <div class="property entity" id="Trip">
+          <h3>Trip
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#Trip</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Point with kb:source to the evidence the dates and places come from, such as a calendar, photo locations or a booking.</p></li>
+                  <li><p>A journey of one or more days away from home: when (schema:startDate, schema:endDate), where (schema:location, one or more kb:Place) and with whom (kb:participant).</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#Event">Event</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://schema.org/Trip">schema:Trip</a>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
       </div>
       <div class="section" id="objectproperties">
         <h2>Object Properties</h2>
@@ -1512,10 +1979,16 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#about">about</a>
             </li>
             <li>
+              <a href="#becameProject">became project</a>
+            </li>
+            <li>
               <a href="#channel">channel</a>
             </li>
             <li>
               <a href="#decidedBy">decided by</a>
+            </li>
+            <li>
+              <a href="#documentKind">document kind</a>
             </li>
             <li>
               <a href="#event">event</a>
@@ -1543,6 +2016,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </li>
             <li>
               <a href="#priority">priority</a>
+            </li>
+            <li>
+              <a href="#promisedBy">promised by</a>
+            </li>
+            <li>
+              <a href="#promisedTo">promised to</a>
             </li>
             <li>
               <a href="#relation">relation</a>
@@ -1587,6 +2066,47 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
                 <span>
                   <a href="http://purl.org/dc/terms/subject">subject</a>
                   <sup class="sup-p" title="RDF Property">p</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="becameProject">
+          <h3>became project
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#becameProject</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>The project an idea was promoted into.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Idea">Idea</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Project">Project</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
             </tr>
@@ -1679,6 +2199,47 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <td>
                 <span>
                   <a href="#Person">Person</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="documentKind">
+          <h3>document kind
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#documentKind</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>What sort of written work a document is.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Document">Document</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#DocumentKind">Document kind</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
@@ -1981,7 +2542,7 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>A person who took part in a conversation or event.</p></td>
+              <td><p>A person who took part in a conversation, event or trip.</p></td>
             </tr>
             <tr>
               <th>
@@ -2036,6 +2597,99 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <td>
                 <span>
                   <a href="#Priority">Priority</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="promisedBy">
+          <h3>promised by
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#promisedBy</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>Who made the promise.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/ns/prov#wasAttributedTo">was attributed to</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Commitment">Commitment</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Person">Person</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="promisedTo">
+          <h3>promised to
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#promisedTo</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>Who the promise was made to.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Commitment">Commitment</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Person">Person</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
@@ -2128,7 +2782,7 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Lifecycle state of a project or decision.</p></td>
+              <td><p>Lifecycle state of a project, decision, idea, commitment or activity.</p></td>
             </tr>
             <tr>
               <th>
@@ -2357,17 +3011,11 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Date the todo is planned for or due by.</p></td>
-            </tr>
-            <tr>
-              <th>
-                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
-              </th>
               <td>
-                <span>
-                  <a href="#Todo">Todo</a>
-                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
-                </span>
+                <ul class="pylodelitlist">
+                  <li><p>No rdfs:domain since 0.3: it applies to kb:Todo and kb:Commitment.</p></li>
+                  <li><p>Date a todo is planned for, or a commitment is due by.</p></li>
+                </ul>
               </td>
             </tr>
             <tr>
@@ -2689,7 +3337,13 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
           </h5>
           <ul class="second">
             <li style="margin-left:10px;">
+              <a href="#Activity">Activity</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#Channel">Channel</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#Commitment">Commitment</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#Conversation">Conversation</a>
@@ -2698,7 +3352,16 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#Decision">Decision</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#Document">Document</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#DocumentKind">Document kind</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#Event">Event</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#Idea">Idea</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#Membership">Membership</a>
@@ -2707,10 +3370,16 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#Message">Message</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#Note">Note</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#Organisation">Organisation</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#Person">Person</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#Place">Place</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#Priority">Priority</a>
@@ -2730,6 +3399,9 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             <li style="margin-left:10px;">
               <a href="#Topic">Topic</a>
             </li>
+            <li style="margin-left:10px;">
+              <a href="#Trip">Trip</a>
+            </li>
           </ul>
         </li>
         <li>
@@ -2747,10 +3419,16 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#about">about</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#becameProject">became project</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#channel">channel</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#decidedBy">decided by</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#documentKind">document kind</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#event">event</a>
@@ -2778,6 +3456,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </li>
             <li style="margin-left:10px;">
               <a href="#priority">priority</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#promisedBy">promised by</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#promisedTo">promised to</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#relation">relation</a>
