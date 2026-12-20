@@ -1,10 +1,11 @@
-# kb — a slim core ontology for a personal knowledge base
+# kb: a slim core ontology for a personal knowledge base
 
-Namespace: `https://ns.nauta.be/kb#` · prefix `kb:` · version 0.2 · licence [CC BY 4.0](LICENSE)
+Namespace: `https://ns.nauta.be/kb#` · prefix `kb:` · version 0.3 · licence [CC BY 4.0](LICENSE)
 
 A small vocabulary for giving a personal, LLM-maintained knowledge base of markdown files some
-structure: **people, organisations, projects, conversations, messages, events, todos and
-decisions**, with provenance throughout, so that "why is this on my list?" always has an answer.
+structure: **people, organisations, projects, conversations, messages, events and trips,
+places, documents and notes, todos, commitments, decisions, ideas and the work that produced
+them**, with provenance throughout, so that "why is this on my list?" always has an answer.
 
 It is published **as inspiration**. Copy it, adapt it, extend it under your own namespace.
 Nothing here needs to resolve for your own knowledge base to work.
@@ -38,7 +39,14 @@ Nothing here needs to resolve for your own knowledge base to work.
 | `kb:Event` | `schema:Event` | calendar items (pointer via `kb:externalId`) |
 | `kb:Todo` | `schema:Action` | a board line with `schema:actionStatus`, optional `kb:priority` (Eisenhower quadrant; none means unsorted) and `kb:due` |
 | `kb:Decision` | `prov:Entity` | what was decided, by whom, when, why, what it supersedes |
-| `kb:Topic` | `skos:Concept` | subjects, instead of free-form tags |
+| `kb:Topic` | `skos:Concept` | subjects, instead of free-form tags; a topic may have a file of its own |
+| `kb:Trip` | `kb:Event`, `schema:Trip` | days away: when, where (`schema:location`), with whom (`kb:participant`) |
+| `kb:Place` | `schema:Place` | towns, regions, venues, nested with `schema:containedInPlace` |
+| `kb:Document` | `schema:CreativeWork`, `foaf:Document` | written works, typed by `kb:documentKind` |
+| `kb:Note` | `kb:Document` | the owner's own writing |
+| `kb:Commitment` | `prov:Entity` | a promise, yours or someone else's, with `kb:due` and an outcome |
+| `kb:Idea` | `prov:Entity` | not a project yet: idea, explored, then promoted or dropped |
+| `kb:Activity` | `prov:Activity` | a work log entry, a session, a handoff |
 
 ## Data model
 
@@ -82,7 +90,28 @@ classDiagram
     rationale
     status «Status»
   }
-  class Topic
+  class Topic {
+    definition
+  }
+  class Trip {
+    startDate, endDate
+  }
+  class Place
+  class Document {
+    documentKind «DocumentKind»
+  }
+  class Note
+  class Commitment {
+    due date
+    status «Status»
+  }
+  class Idea {
+    status «Status»
+  }
+  class Activity {
+    startedAtTime
+    status «Status»
+  }
 
   Person "1" --> "*" Membership : membership
   Membership --> Organisation : organization (ORG)
@@ -103,12 +132,31 @@ classDiagram
   Decision ..> Conversation : source
   Decision ..> Project : about
   Decision ..> Topic : about
+
+  Event <|-- Trip
+  Trip --> "*" Place : location
+  Trip --> "*" Person : participant
+  Place --> Place : containedInPlace
+  Document <|-- Note
+  Note ..> Topic : about
+  Topic --> Topic : related, broader
+  Commitment --> Person : promisedBy, promisedTo
+  Commitment ..> Conversation : source
+  Idea --> Project : becameProject
+  Activity --> Document : generated (PROV)
+  Activity --> Activity : wasInformedBy (PROV)
 ```
 
 Any resource can also point at people, projects or topics with `kb:mentions` and `kb:about`.
 The concept schemes are: Channels (email, meeting, messaging, call, AI chat), Priorities
 (urgent Q1, important Q2, follow-up Q3, low Q4; a todo without one is unsorted), Relations (self, family, partner, friend, colleague,
-public figure) and Statuses (idea, proposed, active, paused, decided, done, revoked).
+public figure), Statuses (idea, proposed, active, paused, decided, done, revoked, and for ideas
+and commitments explored, promoted, dropped, kept, missed) and Document kinds (reference,
+architecture, contract, sprint, manual, legislation).
+
+A **handoff** is a `kb:Activity` left with status `paused`; the session that picks it up points
+back with `prov:wasInformedBy`, and the handoff becomes `done`. A **commitment** stays `active`
+until it is `kept`, `missed` or `dropped`.
 
 Full documentation: <https://ns.nauta.be/kb/> · Turtle: [`kb.ttl`](kb.ttl)
 
@@ -175,10 +223,16 @@ value "valid" by inferring its type.
 
 ## Roadmap
 
-Phase 2 candidates: Place, Document, Procedure, Recipe, LearningSession, Observation.
+Candidates: Procedure, Recipe, LearningSession, Observation, and a concept scheme for
+reflection lenses (books, fallacies, laws, maxims).
 
 ## Changes
 
+- **0.3** (20 Dec 2026): `kb:Document` with a `kb:documentKind` scheme, `kb:Note`, `kb:Commitment`
+  (`kb:promisedBy`, `kb:promisedTo`), `kb:Idea` (`kb:becameProject`), `kb:Activity` for work log
+  entries and handoffs, `kb:Trip` and `kb:Place`. Topics may have a file of their own. `kb:due`
+  has no domain any more, so it also serves commitments. Five new statuses: explored, promoted,
+  dropped, kept, missed. Shapes and the fictional example cover every new class.
 - **0.2** (19 Dec 2026): `kb:priority` is optional; a todo without one is unsorted. Priorities
   carry their quadrant (`skos:notation`) and board tag (`skos:altLabel`). The SHACL shape no
   longer requires a priority.
