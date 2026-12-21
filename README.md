@@ -221,6 +221,43 @@ tag as `skos:altLabel` (`#urgent`), so a parser can map tags without a hard-code
 The same examples as RDF are in [`examples/example.ttl`](examples/example.ttl) (fictional people),
 including the unsorted todo.
 
+### Filtering in a search index
+
+The `class:` line is what an index filters on. [qmd](https://github.com/tobi/qmd), for example,
+only filters on a `qmd: metadata:` block in the frontmatter, so a small job mirrors the plain
+lines into one (the plain lines stay the source):
+
+```yaml
+---
+type: meeting
+class: kb:Conversation
+date: 2026-12-18
+project: data-bridge
+qmd:
+  metadata:
+    class: "kb:Conversation"
+    type: "meeting"
+    date: "2026-12-18"
+    project: "data-bridge"
+---
+```
+
+```bash
+# only decisions
+qmd search "api contract" --filter '{"field":"class","operator":"eq","value":"kb:Decision"}'
+
+# meetings in December 2026
+qmd search "release" --filter '{"operator":"and","operands":[
+  {"field":"type","operator":"eq","value":"meeting"},
+  {"field":"date","operator":"prefix","value":"2026-12"}]}'
+
+# what classes and values are there to filter on
+qmd collection metadata notes
+```
+
+A filter on a class matches that class only; an index does no reasoning, so a search for
+`kb:Event` does not find the subclasses of `kb:Event` unless you list them with `in`.
+
 ## Validation
 
 [`shapes/kb-shapes.ttl`](shapes/kb-shapes.ttl) holds minimal SHACL shapes per class.
