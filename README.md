@@ -129,6 +129,11 @@ classDiagram
     startedAtTime
     status «Status»
   }
+  class Lens {
+    family «LensFamily»
+    evidenceStatus «EvidenceStatus»
+    misleadsWhen
+  }
 
   Person "1" --> "*" Membership : membership
   Membership --> Organisation : organization (ORG)
@@ -162,6 +167,11 @@ classDiagram
   Idea --> Project : becameProject
   Activity --> Document : generated (PROV)
   Activity --> Activity : wasInformedBy (PROV)
+
+  Decision ..> Lens : lens
+  Conversation ..> Lens : lens
+  Note ..> Lens : lens
+  Lens --> Lens : sameIdeaAs, tensionWith, remedyFor, ...
 ```
 
 Any resource can also point at people, projects or topics with `kb:mentions` and `kb:about`.
@@ -169,7 +179,9 @@ The concept schemes are: Channels (email, meeting, messaging, call, AI chat), Pr
 (urgent Q1, important Q2, follow-up Q3, low Q4; a todo without one is unsorted), Relations (self, family, partner, friend, colleague,
 public figure), Statuses (idea, proposed, active, paused, decided, done, revoked, and for ideas
 and commitments explored, promoted, dropped, kept, missed) and Document kinds (reference,
-architecture, contract, sprint, manual, legislation).
+architecture, contract, sprint, manual, legislation), and for lenses the Lens families (book,
+fallacy or bias, law, maxim, archetype, practice) and Evidence statuses (solid, contested,
+misattributed, satirical label).
 
 A **handoff** is a `kb:Activity` left with status `paused`; the session that picks it up points
 back with `prov:wasInformedBy`, and the handoff becomes `done`. A **commitment** stays `active`
@@ -277,8 +289,9 @@ value "valid" by inferring its type.
 
 ## Roadmap
 
-Candidates: Procedure, Recipe, LearningSession, Observation, and a concept scheme for
-reflection lenses (books, fallacies, laws, maxims).
+Candidates: Procedure, Recipe, LearningSession, Observation. Also planned: a JSON-LD context
+that maps the kb terms to FOAF, ORG, Dublin Core and PROV. (The lens scheme on the earlier
+list arrived in 0.4.)
 
 ## Changes
 
