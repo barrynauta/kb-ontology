@@ -233,7 +233,7 @@ kb:Lens a owl:Class ;
 kb:LensFamily a owl:Class ;
     rdfs:label "Lens family"@en ;
     rdfs:subClassOf skos:Concept ;
-    skos:definition "Where a lens comes from: a book, a fallacy or bias, a law, a maxim or a practice."@en .
+    skos:definition "Where a lens comes from: a book, a fallacy or bias, a law, a maxim, an archetype or a practice."@en .
 
 kb:EvidenceStatus a owl:Class ;
     rdfs:label "Evidence status"@en ;
@@ -260,13 +260,15 @@ kb:legislation  a kb:DocumentKind ; skos:inScheme kb:DocumentKinds ; skos:prefLa
 
 kb:LensFamilies a skos:ConceptScheme ; rdfs:label "Lens families"@en .
 kb:bookLens    a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "book"@en ;
-    skos:definition "An idea from a book, checked against the text where possible."@en .
+    skos:definition "An idea from a book, paper or framework, checked against the text where possible."@en .
 kb:fallacyLens a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "fallacy or bias"@en ;
     skos:altLabel "bias"@en .
 kb:lawLens     a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "law"@en ;
     skos:definition "A named rule of thumb, such as Goodhart's or Conway's law."@en .
 kb:maximLens   a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "maxim"@en ;
     skos:definition "A famous phrase, with who said it checked, not folklore."@en .
+kb:archetypeLens a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "archetype"@en ;
+    skos:definition "A character, myth, animal or type that stands for a pattern, such as Cassandra or Sisyphus."@en .
 kb:practiceLens a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "practice"@en ;
     skos:definition "A pattern from the owner's own experience."@en .
 

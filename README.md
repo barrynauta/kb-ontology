@@ -52,7 +52,7 @@ Nothing here needs to resolve for your own knowledge base to work.
 ## Lenses for reflection
 
 A `kb:Lens` is an idea to look at a situation through. Keep lenses in a concept scheme of your
-own; each has a `kb:family` (book, fallacy or bias, law, maxim, practice) and a
+own; each has a `kb:family` (book, fallacy or bias, law, maxim, archetype, practice) and a
 `kb:evidenceStatus` (solid, contested, misattributed, satirical label), cites its source with
 `dcterms:source`, and says with `kb:misleadsWhen` where it leads you astray.
 
