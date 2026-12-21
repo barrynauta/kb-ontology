@@ -17,6 +17,8 @@
 @prefix activity: <https://example.org/kb/activity/> .
 @prefix topic: <https://example.org/kb/topic/> .
 @prefix agent: <https://example.org/kb/agent/> .
+@prefix lens: <https://example.org/kb/lens/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix schema:  <https://schema.org/> .
@@ -164,3 +166,35 @@ activity:2026-12-19-handoff-tests a kb:Activity ;
     prov:wasAssociatedWith agent:assistant ;
     prov:startedAtTime "2026-12-19T18:30:00+01:00"^^xsd:dateTime ;
     kb:status kb:paused .
+
+# Lenses for reflection, in a scheme of your own. Situations point at them.
+lens:OracleLenses a skos:ConceptScheme ; skos:prefLabel "My lenses"@en .
+
+lens:planning-fallacy a kb:Lens ;
+    skos:inScheme lens:OracleLenses ;
+    skos:prefLabel "Planning fallacy"@en ;
+    skos:definition "We underestimate time and cost of our own plans, while knowing similar plans overran."@en ;
+    kb:family kb:fallacyLens ;
+    kb:evidenceStatus kb:solid ;
+    dcterms:source "Kahneman and Tversky (1979); Flyvbjerg, How Big Things Get Done" ;
+    kb:misleadsWhen "Padding every estimate after one overrun, when the delay came from a late signature, not from optimism." .
+
+lens:reference-class a kb:Lens ;
+    skos:inScheme lens:OracleLenses ;
+    skos:prefLabel "Reference-class forecasting"@en ;
+    skos:definition "Predict from how similar past projects actually went, not from your own plan."@en ;
+    kb:family kb:bookLens ;
+    kb:evidenceStatus kb:solid ;
+    kb:remedyFor lens:planning-fallacy .
+
+lens:hofstadter a kb:Lens ;
+    skos:inScheme lens:OracleLenses ;
+    skos:prefLabel "Hofstadter's law"@en ;
+    skos:definition "It always takes longer than you expect, even when you take this law into account."@en ;
+    kb:family kb:lawLens ;
+    kb:evidenceStatus kb:satirical ;
+    kb:sameIdeaAs lens:planning-fallacy .
+
+# The situation points at the lens: the lens stays general.
+decision:freeze-api-contract kb:lens lens:planning-fallacy , lens:reference-class .
+
