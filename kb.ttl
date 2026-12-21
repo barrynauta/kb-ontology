@@ -20,22 +20,24 @@
 
 <https://ns.nauta.be/kb>
     a owl:Ontology ;
-    owl:versionIRI <https://ns.nauta.be/kb/0.3> ;
-    owl:versionInfo "0.3" ;
-    owl:priorVersion <https://ns.nauta.be/kb/0.2> ;
+    owl:versionIRI <https://ns.nauta.be/kb/0.4> ;
+    owl:versionInfo "0.4" ;
+    owl:priorVersion <https://ns.nauta.be/kb/0.3> ;
+    skos:changeNote "0.4 (21 Dec 2026): lenses for reflection (kb:Lens, kb:LensFamilies, kb:EvidenceStatuses), the relations between lenses (kb:sameIdeaAs, kb:mechanismBehind, kb:remedyFor, kb:instanceOf, kb:personalVersionOf, kb:tensionWith, kb:becomesFallacyWhen, kb:testFor), kb:misleadsWhen, and kb:lens to point from a situation to the lens that fits it."@en ;
     skos:changeNote "0.3 (20 Dec 2026): documents and notes (kb:Document, kb:Note, kb:DocumentKinds), commitments (kb:Commitment), activities such as work log entries and handoffs (kb:Activity), ideas (kb:Idea, kb:becameProject), topics with their own file, trips and places (kb:Trip, kb:Place). kb:due also applies to commitments. New statuses: explored, promoted, dropped, kept, missed."@en ;
     skos:changeNote "0.2 (19 Dec 2026): kb:priority is optional; a todo without one is unsorted. The priorities carry their Eisenhower quadrant (skos:notation Q1 to Q4) and board tag (skos:altLabel)."@en ;
     dcterms:title "KB - a slim core ontology for a personal knowledge base"@en ;
     dcterms:description """A small core vocabulary for structuring a personal, LLM-maintained
 knowledge base of markdown files: people, organisations, projects, conversations,
 messages, events and trips, places, documents and notes, todos, commitments, decisions,
-ideas and the activities that produced them, with provenance throughout.
+ideas and the activities that produced them, with provenance throughout, and lenses
+(ideas from books, laws, maxims and fallacies) to reflect on situations with.
 It reuses FOAF, schema.org, W3C ORG, SIOC, ActivityStreams, PROV-O, SKOS and Dublin Core
 and only adds the glue terms those vocabularies lack. It is published as inspiration:
 copy it, adapt it, extend it under your own namespace."""@en ;
     dcterms:creator [ a foaf:Person ; foaf:name "Barry Nauta" ] ;
     dcterms:created "2026-12-19"^^xsd:date ;
-    dcterms:modified "2026-12-20"^^xsd:date ;
+    dcterms:modified "2026-12-21"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     vann:preferredNamespacePrefix "kb" ;
     vann:preferredNamespaceUri "https://ns.nauta.be/kb#" ;
@@ -222,6 +224,22 @@ kb:kept     a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "kept"@en ;
 kb:missed   a kb:Status ; skos:inScheme kb:Statuses ; skos:prefLabel "missed"@en ;
     skos:scopeNote "For commitments: the date passed without it being done."@en .
 
+kb:Lens a owl:Class ;
+    rdfs:label "Lens"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "An idea to look at a situation through: a concept from a book, a law, a maxim, a fallacy or bias, or a practice of your own."@en ;
+    rdfs:comment "For reflection, never a label to put on people. Keep lenses in a concept scheme of your own, give each a kb:family and a kb:evidenceStatus, cite where it comes from with dcterms:source and who said it with dcterms:creator, and say with kb:misleadsWhen where it leads you astray. Situations point at a lens with kb:lens; a lens never points at a situation, so the lenses stay general and situations can age out."@en .
+
+kb:LensFamily a owl:Class ;
+    rdfs:label "Lens family"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "Where a lens comes from: a book, a fallacy or bias, a law, a maxim, an archetype or a practice."@en .
+
+kb:EvidenceStatus a owl:Class ;
+    rdfs:label "Evidence status"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "How well the idea behind a lens holds up, independent of the owner's opinion of it."@en .
+
 kb:DocumentKind a owl:Class ;
     rdfs:label "Document kind"@en ;
     rdfs:subClassOf skos:Concept ;
@@ -239,6 +257,30 @@ kb:manual       a kb:DocumentKind ; skos:inScheme kb:DocumentKinds ; skos:prefLa
     skos:altLabel "guide"@en , "procedure"@en .
 kb:legislation  a kb:DocumentKind ; skos:inScheme kb:DocumentKinds ; skos:prefLabel "legislation"@en ;
     skos:altLabel "policy"@en .
+
+kb:LensFamilies a skos:ConceptScheme ; rdfs:label "Lens families"@en .
+kb:bookLens    a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "book"@en ;
+    skos:definition "An idea from a book, paper or framework, checked against the text where possible."@en .
+kb:fallacyLens a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "fallacy or bias"@en ;
+    skos:altLabel "bias"@en .
+kb:lawLens     a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "law"@en ;
+    skos:definition "A named rule of thumb, such as Goodhart's or Conway's law."@en .
+kb:maximLens   a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "maxim"@en ;
+    skos:definition "A famous phrase, with who said it checked, not folklore."@en .
+kb:archetypeLens a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "archetype"@en ;
+    skos:definition "A character, myth, animal or type that stands for a pattern, such as Cassandra or Sisyphus."@en .
+kb:practiceLens a kb:LensFamily ; skos:inScheme kb:LensFamilies ; skos:prefLabel "practice"@en ;
+    skos:definition "A pattern from the owner's own experience."@en .
+
+kb:EvidenceStatuses a skos:ConceptScheme ; rdfs:label "Evidence statuses"@en .
+kb:solid         a kb:EvidenceStatus ; skos:inScheme kb:EvidenceStatuses ; skos:prefLabel "solid"@en ;
+    skos:definition "Holds up, as a finding, a model, a heuristic or an image; say which in a note."@en .
+kb:contested     a kb:EvidenceStatus ; skos:inScheme kb:EvidenceStatuses ; skos:prefLabel "contested"@en ;
+    skos:definition "Sources disagree or the evidence is weak; say why in a note."@en .
+kb:misattributed a kb:EvidenceStatus ; skos:inScheme kb:EvidenceStatuses ; skos:prefLabel "misattributed"@en ;
+    skos:definition "The phrase is real, the name on it is not."@en .
+kb:satirical     a kb:EvidenceStatus ; skos:inScheme kb:EvidenceStatuses ; skos:prefLabel "satirical label"@en ;
+    skos:definition "A joke name for a real pattern; the pattern may hold, the law does not."@en .
 
 #################################################################
 #  Cross-cutting properties
@@ -454,3 +496,78 @@ kb:becameProject a owl:ObjectProperty ;
     skos:definition "The project an idea was promoted into."@en ;
     rdfs:domain kb:Idea ;
     rdfs:range kb:Project .
+
+#################################################################
+#  Lens
+#################################################################
+
+kb:family a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "family"@en ;
+    skos:definition "Where a lens comes from."@en ;
+    rdfs:domain kb:Lens ;
+    rdfs:range kb:LensFamily .
+
+kb:evidenceStatus a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "evidence status"@en ;
+    skos:definition "How well the idea behind a lens holds up."@en ;
+    rdfs:domain kb:Lens ;
+    rdfs:range kb:EvidenceStatus .
+
+kb:misleadsWhen a owl:DatatypeProperty ;
+    rdfs:label "misleads when"@en ;
+    skos:definition "One concrete situation in which the lens leads you astray."@en ;
+    rdfs:domain kb:Lens .
+
+kb:lens a owl:ObjectProperty ;
+    rdfs:label "lens"@en ;
+    skos:definition "A lens that fits a situation: from a decision, conversation, note or event to the lens."@en ;
+    rdfs:comment "Always from the situation to the lens, never the reverse."@en ;
+    rdfs:range kb:Lens .
+
+kb:sameIdeaAs a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "same idea as"@en ;
+    rdfs:subPropertyOf skos:related ;
+    skos:definition "Two lenses that say the same thing in different words or traditions."@en ;
+    rdfs:domain kb:Lens ; rdfs:range kb:Lens .
+
+kb:tensionWith a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "tension with"@en ;
+    rdfs:subPropertyOf skos:related ;
+    skos:definition "Two lenses that pull in different directions, or whose sources disagree."@en ;
+    rdfs:domain kb:Lens ; rdfs:range kb:Lens .
+
+kb:mechanismBehind a owl:ObjectProperty ;
+    rdfs:label "mechanism behind"@en ;
+    rdfs:subPropertyOf skos:related ;
+    skos:definition "This lens explains why the other one happens."@en ;
+    rdfs:domain kb:Lens ; rdfs:range kb:Lens .
+
+kb:remedyFor a owl:ObjectProperty ;
+    rdfs:label "remedy for"@en ;
+    rdfs:subPropertyOf skos:related ;
+    skos:definition "This lens counters the other one."@en ;
+    rdfs:domain kb:Lens ; rdfs:range kb:Lens .
+
+kb:instanceOf a owl:ObjectProperty ;
+    rdfs:label "instance of"@en ;
+    rdfs:subPropertyOf skos:broader ;
+    skos:definition "This lens is a special case of the other, more general one."@en ;
+    rdfs:domain kb:Lens ; rdfs:range kb:Lens .
+
+kb:personalVersionOf a owl:ObjectProperty ;
+    rdfs:label "personal version of"@en ;
+    rdfs:subPropertyOf skos:related ;
+    skos:definition "The same pattern at the scale of one person instead of a group or organisation."@en ;
+    rdfs:domain kb:Lens ; rdfs:range kb:Lens .
+
+kb:becomesFallacyWhen a owl:ObjectProperty ;
+    rdfs:label "becomes a fallacy when"@en ;
+    rdfs:subPropertyOf skos:related ;
+    skos:definition "A sound lens turns into the other, fallacious one when pushed too far."@en ;
+    rdfs:domain kb:Lens ; rdfs:range kb:Lens .
+
+kb:testFor a owl:ObjectProperty ;
+    rdfs:label "test for"@en ;
+    rdfs:subPropertyOf skos:related ;
+    skos:definition "This lens is a way to check whether the other one applies."@en ;
+    rdfs:domain kb:Lens ; rdfs:range kb:Lens .

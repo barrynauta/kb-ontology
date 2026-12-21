@@ -380,6 +380,18 @@
     <script id="schema.org" type="application/ld+json">
 [
   {
+    "@id": "https://ns.nauta.be/kb#Priorities",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Priorities (Eisenhower)"
+      }
+    ]
+  },
+  {
     "@id": "https://ns.nauta.be/kb#Channels",
     "@type": [
       "https://schema.org/DefinedTermSet"
@@ -392,13 +404,49 @@
     ]
   },
   {
+    "@id": "https://ns.nauta.be/kb#Relations",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Relations to the owner"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb#DocumentKinds",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Document kinds"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb#LensFamilies",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Lens families"
+      }
+    ]
+  },
+  {
     "@id": "https://ns.nauta.be/kb",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/creator": [
       {
-        "@id": "_:n54b7f7066b684c8d96b2bd220fd61361b1"
+        "@id": "_:n07398ef1b61c4363997b1d6427bf6619b1"
       }
     ],
     "https://schema.org/dateCreated": [
@@ -410,13 +458,13 @@
     "https://schema.org/dateModified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-20"
+        "@value": "2026-12-21"
       }
     ],
     "https://schema.org/description": [
       {
         "@language": "en",
-        "@value": "A small core vocabulary for structuring a personal, LLM-maintained\nknowledge base of markdown files: people, organisations, projects, conversations,\nmessages, events and trips, places, documents and notes, todos, commitments, decisions,\nideas and the activities that produced them, with provenance throughout.\nIt reuses FOAF, schema.org, W3C ORG, SIOC, ActivityStreams, PROV-O, SKOS and Dublin Core\nand only adds the glue terms those vocabularies lack. It is published as inspiration:\ncopy it, adapt it, extend it under your own namespace."
+        "@value": "A small core vocabulary for structuring a personal, LLM-maintained\nknowledge base of markdown files: people, organisations, projects, conversations,\nmessages, events and trips, places, documents and notes, todos, commitments, decisions,\nideas and the activities that produced them, with provenance throughout, and lenses\n(ideas from books, laws, maxims and fallacies) to reflect on situations with.\nIt reuses FOAF, schema.org, W3C ORG, SIOC, ActivityStreams, PROV-O, SKOS and Dublin Core\nand only adds the glue terms those vocabularies lack. It is published as inspiration:\ncopy it, adapt it, extend it under your own namespace."
       }
     ],
     "https://schema.org/license": [
@@ -432,7 +480,7 @@
     ]
   },
   {
-    "@id": "_:n54b7f7066b684c8d96b2bd220fd61361b1",
+    "@id": "_:n07398ef1b61c4363997b1d6427bf6619b1",
     "https://schema.org/name": [
       {
         "@value": "Barry Nauta"
@@ -452,38 +500,14 @@
     ]
   },
   {
-    "@id": "https://ns.nauta.be/kb#DocumentKinds",
+    "@id": "https://ns.nauta.be/kb#EvidenceStatuses",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/name": [
       {
         "@language": "en",
-        "@value": "Document kinds"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#Priorities",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Priorities (Eisenhower)"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#Relations",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Relations to the owner"
+        "@value": "Evidence statuses"
       }
     ]
   }
@@ -493,7 +517,7 @@
   <body>
     <div id="content">
       <div class="section" id="metadata">
-        <h1>KB - a slim core ontology for a personal knowledge baseChannelsDocument kindsPriorities (Eisenhower)Relations to the ownerStatuses</h1>
+        <h1>KB - a slim core ontology for a personal knowledge baseChannelsDocument kindsEvidence statusesLens familiesPriorities (Eisenhower)Relations to the ownerStatuses</h1>
         <h2>Metadata</h2>
         <dl>
           <div>
@@ -513,6 +537,8 @@
                 <li><p>KB - a slim core ontology for a personal knowledge base</p></li>
                 <li><p>Channels</p></li>
                 <li><p>Document kinds</p></li>
+                <li><p>Evidence statuses</p></li>
+                <li><p>Lens families</p></li>
                 <li><p>Priorities (Eisenhower)</p></li>
                 <li><p>Relations to the owner</p></li>
                 <li><p>Statuses</p></li>
@@ -539,7 +565,7 @@
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/modified" title="Date on which the resource was changed. Defined in DCMI Metadata Terms">Date Modified</a>
             </dt>
-            <dd><p>2026-12-20</p></dd>
+            <dd><p>2026-12-21</p></dd>
           </div>
           <div>
             <dt>
@@ -554,21 +580,21 @@
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionIRI" title="The property that identifies the version IRI of an ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Iri</a>
             </dt>
             <dd>
-              <a href="https://ns.nauta.be/kb/0.3">https://ns.nauta.be/kb/0.3</a>
+              <a href="https://ns.nauta.be/kb/0.4">https://ns.nauta.be/kb/0.4</a>
             </dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionInfo" title="The annotation property that provides version information for an ontology or another OWL construct. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Info</a>
             </dt>
-            <dd><p>0.3</p></dd>
+            <dd><p>0.4</p></dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#priorVersion" title="The annotation property that indicates the predecessor ontology of a given ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Prior Version</a>
             </dt>
             <dd>
-              <a href="https://ns.nauta.be/kb/0.2">https://ns.nauta.be/kb/0.2</a>
+              <a href="https://ns.nauta.be/kb/0.3">https://ns.nauta.be/kb/0.3</a>
             </dd>
           </div>
           <div>
@@ -592,7 +618,8 @@
             <dd><p>A small core vocabulary for structuring a personal, LLM-maintained
 knowledge base of markdown files: people, organisations, projects, conversations,
 messages, events and trips, places, documents and notes, todos, commitments, decisions,
-ideas and the activities that produced them, with provenance throughout.
+ideas and the activities that produced them, with provenance throughout, and lenses
+(ideas from books, laws, maxims and fallacies) to reflect on situations with.
 It reuses FOAF, schema.org, W3C ORG, SIOC, ActivityStreams, PROV-O, SKOS and Dublin Core
 and only adds the glue terms those vocabularies lack. It is published as inspiration:
 copy it, adapt it, extend it under your own namespace.</p></dd>
@@ -613,6 +640,7 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <ul class="pylodelitlist">
                 <li><p>0.2 (19 Dec 2026): kb:priority is optional; a todo without one is unsorted. The priorities carry their Eisenhower quadrant (skos:notation Q1 to Q4) and board tag (skos:altLabel).</p></li>
                 <li><p>0.3 (20 Dec 2026): documents and notes (kb:Document, kb:Note, kb:DocumentKinds), commitments (kb:Commitment), activities such as work log entries and handoffs (kb:Activity), ideas (kb:Idea, kb:becameProject), topics with their own file, trips and places (kb:Trip, kb:Place). kb:due also applies to commitments. New statuses: explored, promoted, dropped, kept, missed.</p></li>
+                <li><p>0.4 (21 Dec 2026): lenses for reflection (kb:Lens, kb:LensFamilies, kb:EvidenceStatuses), the relations between lenses (kb:sameIdeaAs, kb:mechanismBehind, kb:remedyFor, kb:instanceOf, kb:personalVersionOf, kb:tensionWith, kb:becomesFallacyWhen, kb:testFor), kb:misleadsWhen, and kb:lens to point from a situation to the lens that fits it.</p></li>
               </ul>
             </dd>
           </div>
@@ -653,7 +681,16 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#Event">Event</a>
             </li>
             <li>
+              <a href="#EvidenceStatus">Evidence status</a>
+            </li>
+            <li>
               <a href="#Idea">Idea</a>
+            </li>
+            <li>
+              <a href="#Lens">Lens</a>
+            </li>
+            <li>
+              <a href="#LensFamily">Lens family</a>
             </li>
             <li>
               <a href="#Membership">Membership</a>
@@ -1171,6 +1208,68 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </tr>
           </table>
         </div>
+        <div class="property entity" id="EvidenceStatus">
+          <h3>Evidence status
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#EvidenceStatus</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>How well the idea behind a lens holds up, independent of the owner's opinion of it.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#Concept">Concept</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#evidenceStatus">evidence status</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/hasMember" title="None. Defined in None">Has Member</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <a href="#contested">contested</a>
+                  </li>
+                  <li>
+                    <a href="#misattributed">misattributed</a>
+                  </li>
+                  <li>
+                    <a href="#satirical">satirical label</a>
+                  </li>
+                  <li>
+                    <a href="#solid">solid</a>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="Idea">
           <h3>Idea
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
@@ -1213,6 +1312,247 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
                   <a href="#becameProject">became project</a>
                   <sup class="sup-op" title="OWL Object Property">op</sup>
                 </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="Lens">
+          <h3>Lens
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#Lens</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>For reflection, never a label to put on people. Keep lenses in a concept scheme of your own, give each a kb:family and a kb:evidenceStatus, cite where it comes from with dcterms:source and who said it with dcterms:creator, and say with kb:misleadsWhen where it leads you astray. Situations point at a lens with kb:lens; a lens never points at a situation, so the lenses stay general and situations can age out.</p></li>
+                  <li><p>An idea to look at a situation through: a concept from a book, a law, a maxim, a fallacy or bias, or a practice of your own.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#Concept">Concept</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inDomainOf" title="Inverse of rdfs:domain. Defined in Ontology Documentation Profile">In Domain Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#becomesFallacyWhen">becomes a fallacy when</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#evidenceStatus">evidence status</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#family">family</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#instanceOf">instance of</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#mechanismBehind">mechanism behind</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#misleadsWhen">misleads when</a>
+                      <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#personalVersionOf">personal version of</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#remedyFor">remedy for</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#sameIdeaAs">same idea as</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#tensionWith">tension with</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#testFor">test for</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <span>
+                      <a href="#becomesFallacyWhen">becomes a fallacy when</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#instanceOf">instance of</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#lens">lens</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#mechanismBehind">mechanism behind</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#personalVersionOf">personal version of</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#remedyFor">remedy for</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#sameIdeaAs">same idea as</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#tensionWith">tension with</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      <a href="#testFor">test for</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="LensFamily">
+          <h3>Lens family
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#LensFamily</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>Where a lens comes from: a book, a fallacy or bias, a law, a maxim, an archetype or a practice.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#Concept">Concept</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/inRangeOf" title="Inverse of rdfs:range. Defined in Ontology Documentation Profile">In Range Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#family">family</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="https://linked.data.gov.au/def/ontpub/hasMember" title="None. Defined in None">Has Member</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li>
+                    <a href="#archetypeLens">archetype</a>
+                  </li>
+                  <li>
+                    <a href="#bookLens">book</a>
+                  </li>
+                  <li>
+                    <a href="#fallacyLens">fallacy or bias</a>
+                  </li>
+                  <li>
+                    <a href="#lawLens">law</a>
+                  </li>
+                  <li>
+                    <a href="#maximLens">maxim</a>
+                  </li>
+                  <li>
+                    <a href="#practiceLens">practice</a>
+                  </li>
+                </ul>
               </td>
             </tr>
           </table>
@@ -1734,7 +2074,10 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
                     <a href="#colleague">colleague</a>
                   </li>
                   <li>
-                    <a href="#family">family</a>
+                    <span>
+                      <a href="#family">family</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
                   </li>
                   <li>
                     <a href="#friend">friend</a>
@@ -1982,6 +2325,9 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#becameProject">became project</a>
             </li>
             <li>
+              <a href="#becomesFallacyWhen">becomes a fallacy when</a>
+            </li>
+            <li>
               <a href="#channel">channel</a>
             </li>
             <li>
@@ -1994,10 +2340,25 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#event">event</a>
             </li>
             <li>
+              <a href="#evidenceStatus">evidence status</a>
+            </li>
+            <li>
+              <a href="#family">family</a>
+            </li>
+            <li>
               <a href="#from">from</a>
             </li>
             <li>
               <a href="#inProject">in project</a>
+            </li>
+            <li>
+              <a href="#instanceOf">instance of</a>
+            </li>
+            <li>
+              <a href="#lens">lens</a>
+            </li>
+            <li>
+              <a href="#mechanismBehind">mechanism behind</a>
             </li>
             <li>
               <a href="#membership">membership</a>
@@ -2015,6 +2376,9 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#participant">participant</a>
             </li>
             <li>
+              <a href="#personalVersionOf">personal version of</a>
+            </li>
+            <li>
               <a href="#priority">priority</a>
             </li>
             <li>
@@ -2027,6 +2391,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#relation">relation</a>
             </li>
             <li>
+              <a href="#remedyFor">remedy for</a>
+            </li>
+            <li>
+              <a href="#sameIdeaAs">same idea as</a>
+            </li>
+            <li>
               <a href="#source">source</a>
             </li>
             <li>
@@ -2034,6 +2404,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </li>
             <li>
               <a href="#supersedes">supersedes</a>
+            </li>
+            <li>
+              <a href="#tensionWith">tension with</a>
+            </li>
+            <li>
+              <a href="#testFor">test for</a>
             </li>
             <li>
               <a href="#to">to</a>
@@ -2106,6 +2482,58 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <td>
                 <span>
                   <a href="#Project">Project</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="becomesFallacyWhen">
+          <h3>becomes a fallacy when
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#becomesFallacyWhen</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>A sound lens turns into the other, fallacious one when pushed too far.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#related">has related</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
@@ -2287,6 +2715,96 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </tr>
           </table>
         </div>
+        <div class="property entity" id="evidenceStatus">
+          <h3>evidence status
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#evidenceStatus</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>How well the idea behind a lens holds up.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#EvidenceStatus">Evidence status</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="family">
+          <h3>family
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#family</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>Where a lens comes from.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#LensFamily">Lens family</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#inScheme" title="Relates a resource (for example a concept) to a concept scheme in which it is included. Defined in SKOS Vocabulary">Is In Scheme</a>
+              </th>
+              <td>
+                <a href="#Relations">Relations to the owner</a>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="from">
           <h3>from
             <sup class="sup-op" title="OWL Object Property">op</sup>
@@ -2371,6 +2889,145 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <td>
                 <span>
                   <a href="#Project">Project</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="instanceOf">
+          <h3>instance of
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#instanceOf</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>This lens is a special case of the other, more general one.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#broader">has broader</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="lens">
+          <h3>lens
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#lens</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Always from the situation to the lens, never the reverse.</p></li>
+                  <li><p>A lens that fits a situation: from a decision, conversation, note or event to the lens.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="mechanismBehind">
+          <h3>mechanism behind
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#mechanismBehind</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>This lens explains why the other one happens.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#related">has related</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
@@ -2557,6 +3214,58 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </tr>
           </table>
         </div>
+        <div class="property entity" id="personalVersionOf">
+          <h3>personal version of
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#personalVersionOf</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>The same pattern at the scale of one person instead of a group or organisation.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#related">has related</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="priority">
           <h3>priority
             <sup class="sup-op" title="OWL Object Property">op</sup>
@@ -2737,6 +3446,110 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </tr>
           </table>
         </div>
+        <div class="property entity" id="remedyFor">
+          <h3>remedy for
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#remedyFor</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>This lens counters the other one.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#related">has related</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="sameIdeaAs">
+          <h3>same idea as
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#sameIdeaAs</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>Two lenses that say the same thing in different words or traditions.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#related">has related</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="source">
           <h3>source
             <sup class="sup-op" title="OWL Object Property">op</sup>
@@ -2843,6 +3656,110 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <td>
                 <span>
                   <a href="#Decision">Decision</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="tensionWith">
+          <h3>tension with
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#tensionWith</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>Two lenses that pull in different directions, or whose sources disagree.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#related">has related</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="testFor">
+          <h3>test for
+            <sup class="sup-op" title="OWL Object Property">op</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#testFor</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>This lens is a way to check whether the other one applies.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subPropertyOf" title="The subject is a subproperty of a property. Defined in The RDF Schema vocabulary (RDFS)">Sub Property Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="http://www.w3.org/2004/02/skos/core#related">has related</a>
+                  <sup class="sup-op" title="OWL Object Property">op</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
                   <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                 </span>
               </td>
@@ -3093,6 +4010,36 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </tr>
           </table>
         </div>
+        <div class="property entity" id="misleadsWhen">
+          <h3>misleads when
+            <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#misleadsWhen</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>One concrete situation in which the lens leads you astray.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="rationale">
           <h3>rationale
             <sup class="sup-dp" title="OWL Datatype Property">dp</sup>
@@ -3219,6 +4166,99 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
           </table>
         </div>
       </div>
+      <div class="section" id="functionalproperties">
+        <h2>Functional Properties</h2>
+        <div class="property entity" id="evidenceStatus">
+          <h3>evidence status
+            <sup class="sup-fp" title="OWL Functional Property">fp</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#evidenceStatus</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>How well the idea behind a lens holds up.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#EvidenceStatus">Evidence status</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="family">
+          <h3>family
+            <sup class="sup-fp" title="OWL Functional Property">fp</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://ns.nauta.be/kb#family</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td><p>Where a lens comes from.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Lens">Lens</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#range" title="A range of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Range</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#LensFamily">Lens family</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#inScheme" title="Relates a resource (for example a concept) to a concept scheme in which it is included. Defined in SKOS Vocabulary">Is In Scheme</a>
+              </th>
+              <td>
+                <a href="#Relations">Relations to the owner</a>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
       <div id="namespaces">
         <h2>Namespaces</h2>
         <dl>
@@ -3301,6 +4341,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </td>
             <td>Datatype Properties</td>
           </tr>
+          <tr>
+            <td>
+              <sup class="sup-fp" title="OWL Functional Property">fp</sup>
+            </td>
+            <td>Functional Properties</td>
+          </tr>
         </table>
       </div>
     </div>
@@ -3361,7 +4407,16 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#Event">Event</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#EvidenceStatus">Evidence status</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#Idea">Idea</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#Lens">Lens</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#LensFamily">Lens family</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#Membership">Membership</a>
@@ -3422,6 +4477,9 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#becameProject">became project</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#becomesFallacyWhen">becomes a fallacy when</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#channel">channel</a>
             </li>
             <li style="margin-left:10px;">
@@ -3434,10 +4492,25 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#event">event</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#evidenceStatus">evidence status</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#family">family</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#from">from</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#inProject">in project</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#instanceOf">instance of</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#lens">lens</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#mechanismBehind">mechanism behind</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#membership">membership</a>
@@ -3455,6 +4528,9 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#participant">participant</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#personalVersionOf">personal version of</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#priority">priority</a>
             </li>
             <li style="margin-left:10px;">
@@ -3467,6 +4543,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#relation">relation</a>
             </li>
             <li style="margin-left:10px;">
+              <a href="#remedyFor">remedy for</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#sameIdeaAs">same idea as</a>
+            </li>
+            <li style="margin-left:10px;">
               <a href="#source">source</a>
             </li>
             <li style="margin-left:10px;">
@@ -3474,6 +4556,12 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </li>
             <li style="margin-left:10px;">
               <a href="#supersedes">supersedes</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#tensionWith">tension with</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#testFor">test for</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#to">to</a>
@@ -3504,6 +4592,9 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <a href="#lowEffort">low effort</a>
             </li>
             <li>
+              <a href="#misleadsWhen">misleads when</a>
+            </li>
+            <li>
               <a href="#rationale">rationale</a>
             </li>
             <li>
@@ -3511,6 +4602,19 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
             </li>
             <li>
               <a href="#statement">statement</a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h4>
+            <a href="#functionalproperties">Functional Properties</a>
+          </h4>
+          <ul class="second">
+            <li>
+              <a href="#evidenceStatus">evidence status</a>
+            </li>
+            <li>
+              <a href="#family">family</a>
             </li>
           </ul>
         </li>
