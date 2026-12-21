@@ -102,3 +102,23 @@ kbsh:ActivityShape a sh:NodeShape ;
 kbsh:TopicShape a sh:NodeShape ;
     sh:targetClass kb:Topic ;
     sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] .
+
+kbsh:LensShape a sh:NodeShape ;
+    sh:targetClass kb:Lens ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ] ;
+    sh:property [ sh:path kb:family ; sh:maxCount 1 ; sh:class kb:LensFamily ] ;
+    sh:property [ sh:path kb:evidenceStatus ; sh:maxCount 1 ; sh:class kb:EvidenceStatus ] ;
+    sh:property [ sh:path kb:sameIdeaAs ; sh:class kb:Lens ] ;
+    sh:property [ sh:path kb:tensionWith ; sh:class kb:Lens ] ;
+    sh:property [ sh:path kb:mechanismBehind ; sh:class kb:Lens ] ;
+    sh:property [ sh:path kb:remedyFor ; sh:class kb:Lens ] ;
+    sh:property [ sh:path kb:instanceOf ; sh:class kb:Lens ] ;
+    sh:property [ sh:path kb:personalVersionOf ; sh:class kb:Lens ] ;
+    sh:property [ sh:path kb:becomesFallacyWhen ; sh:class kb:Lens ] ;
+    sh:property [ sh:path kb:testFor ; sh:class kb:Lens ] .
+
+# A situation points at a lens, never the reverse.
+kbsh:SituationShape a sh:NodeShape ;
+    sh:targetSubjectsOf kb:lens ;
+    sh:property [ sh:path kb:lens ; sh:class kb:Lens ] .
