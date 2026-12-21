@@ -1,6 +1,148 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>ns.nauta.be</title>
-<meta http-equiv="refresh" content="0; url=/kb/">
-<link rel="canonical" href="https://ns.nauta.be/kb/">
-</head><body><p>Vocabularies by Barry Nauta: <a href="/kb/">kb - a slim core ontology for a personal knowledge base</a>.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kb: a slim core ontology for a personal knowledge base</title>
+<meta name="description" content="kb is a small RDF vocabulary that gives a personal, LLM-maintained markdown knowledge base some structure: people, conversations, todos, decisions and where they came from.">
+<link rel="alternate" type="text/turtle" href="/kb.ttl">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d2329; --muted: #5b6670; --line: #e4e1da;
+    --card: #ffffff; --accent: #1f5f8b; --accent-soft: #e8f0f6; --code: #f1efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181c; --fg: #e8eaec; --muted: #9aa5ae; --line: #2a3138;
+      --card: #1b2025; --accent: #7fb6dc; --accent-soft: #1f2d38; --code: #20262c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 3.5rem 1.5rem 3rem; }
+  .crumb { font-size: .9rem; color: var(--muted); margin-bottom: 2rem; }
+  .crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 .7rem; letter-spacing: -.02em; }
+  h1 code { font-size: .9em; }
+  .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.5rem; max-width: 42em; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em;
+    background: var(--code); padding: .1em .35em; border-radius: 5px; }
+  .ns { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .95rem; color: var(--muted); margin-bottom: 1.75rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn { display: inline-block; padding: .55rem 1rem; border-radius: 10px; font-weight: 600;
+    font-size: .95rem; text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #10161b; } }
+  .btn:hover { border-color: var(--accent); }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+    margin: 3rem 0 1rem; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem 1.1rem; }
+  .card h3 { margin: 0 0 .5rem; font-size: 1rem; }
+  .card ul { margin: 0; padding: 0; list-style: none; font-size: .92rem; }
+  .card li { padding: .2rem 0; color: var(--muted); }
+  .card li code { color: var(--fg); }
+  .principles { margin: 0; padding-left: 1.2rem; max-width: 44em; }
+  .principles li { margin: .35rem 0; }
+  pre { background: var(--code); border-radius: 12px; padding: 1rem 1.2rem; overflow-x: auto;
+    font-size: .85rem; line-height: 1.55; }
+  pre code { background: none; padding: 0; }
+  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="https://nauta.be/">nauta.be</a> / vocabularies</div>
+
+  <h1><code>kb:</code> a slim core ontology for a personal knowledge base</h1>
+  <p class="lead">A small vocabulary that gives a personal, LLM-maintained knowledge base of markdown files some structure: people, conversations, todos, decisions and ideas, with provenance throughout, so "why is this on my list?" always has an answer.</p>
+
+  <div class="ns">
+    <span>Namespace <code>https://ns.nauta.be/kb#</code></span>
+    <span>Version 0.3</span>
+    <span>Licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+
+  <div class="actions">
+    <a class="btn primary" href="/kb/">Read the reference</a>
+    <a class="btn" href="/kb.ttl">Download kb.ttl</a>
+    <a class="btn" href="https://github.com/barrynauta/kb-ontology">Source on GitHub</a>
+  </div>
+
+  <h2>What is in it</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Who</h3>
+      <ul>
+        <li><code>Person</code> you, your people, public figures</li>
+        <li><code>Organisation</code> companies, teams</li>
+        <li><code>Membership</code> a role over time</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Talk</h3>
+      <ul>
+        <li><code>Conversation</code> one class, typed by channel: email, meeting, chat, AI</li>
+        <li><code>Message</code> one contribution</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Work</h3>
+      <ul>
+        <li><code>Project</code>, <code>Todo</code>, <code>Commitment</code></li>
+        <li><code>Decision</code> what, who, when, why</li>
+        <li><code>Activity</code> a work log entry or session</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Writing and thinking</h3>
+      <ul>
+        <li><code>Document</code>, <code>Note</code></li>
+        <li><code>Topic</code> instead of free tags</li>
+        <li><code>Idea</code> explored, then promoted or dropped</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Time and place</h3>
+      <ul>
+        <li><code>Event</code> calendar items</li>
+        <li><code>Trip</code> when, where, with whom</li>
+        <li><code>Place</code> towns, regions, venues</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Controlled values</h3>
+      <ul>
+        <li>SKOS schemes: channels, Eisenhower priorities, relations, statuses, document kinds</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Design principles</h2>
+  <ul class="principles">
+    <li><strong>Reuse first, slim core.</strong> Every class builds on FOAF, schema.org, W3C ORG, SIOC, ActivityStreams or PROV-O; <code>kb:</code> only adds the glue.</li>
+    <li><strong>Types live in frontmatter.</strong> Each markdown file says what it is, so a search index can filter on it before any RDF exists.</li>
+    <li><strong>Provenance everywhere.</strong> Todos and decisions point back to the conversation they came from.</li>
+    <li><strong>Publish the model, never the data.</strong> Instance data lives under a private base URI.</li>
+  </ul>
+
+  <h2>In a note</h2>
+<pre><code>---
+title: Weekly architecture sync
+type: meeting
+class: kb:Conversation
+channel: meeting
+date: 2026-12-18
+---</code></pre>
+
+  <h2>Use it</h2>
+  <p style="max-width:44em">Published as inspiration: copy it, adapt it, extend it under your own namespace. Nothing here needs to resolve for your own knowledge base to work. The repository also has SHACL shapes and a worked example.</p>
+
+  <footer>
+    By <a href="https://nauta.be/">Barry Nauta</a> · hosted on GitHub Pages · no cookies, no tracking
+  </footer>
+</main>
+</body>
+</html>
