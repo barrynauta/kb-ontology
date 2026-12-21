@@ -1,11 +1,11 @@
 # kb: a slim core ontology for a personal knowledge base
 
-Namespace: `https://ns.nauta.be/kb#` · prefix `kb:` · version 0.3 · licence [CC BY 4.0](LICENSE)
+Namespace: `https://ns.nauta.be/kb#` · prefix `kb:` · version 0.4 · licence [CC BY 4.0](LICENSE)
 
 A small vocabulary for giving a personal, LLM-maintained knowledge base of markdown files some
 structure: **people, organisations, projects, conversations, messages, events and trips,
 places, documents and notes, todos, commitments, decisions, ideas and the work that produced
-them**, with provenance throughout, so that "why is this on my list?" always has an answer.
+them**, plus **lenses** to reflect on situations with, with provenance throughout, so that "why is this on my list?" always has an answer.
 
 It is published **as inspiration**. Copy it, adapt it, extend it under your own namespace.
 Nothing here needs to resolve for your own knowledge base to work.
@@ -47,6 +47,23 @@ Nothing here needs to resolve for your own knowledge base to work.
 | `kb:Commitment` | `prov:Entity` | a promise, yours or someone else's, with `kb:due` and an outcome |
 | `kb:Idea` | `prov:Entity` | not a project yet: idea, explored, then promoted or dropped |
 | `kb:Activity` | `prov:Activity` | a work log entry, a session, a handoff |
+| `kb:Lens` | `skos:Concept` | an idea to look at a situation through: from a book, a law, a maxim, a fallacy or your own practice |
+
+## Lenses for reflection
+
+A `kb:Lens` is an idea to look at a situation through. Keep lenses in a concept scheme of your
+own; each has a `kb:family` (book, fallacy or bias, law, maxim, practice) and a
+`kb:evidenceStatus` (solid, contested, misattributed, satirical label), cites its source with
+`dcterms:source`, and says with `kb:misleadsWhen` where it leads you astray.
+
+Lenses link to each other with eight relations, all under `skos:related` except
+`kb:instanceOf`, which is a `skos:broader`: `kb:sameIdeaAs`, `kb:tensionWith`,
+`kb:mechanismBehind`, `kb:remedyFor`, `kb:instanceOf`, `kb:personalVersionOf`,
+`kb:becomesFallacyWhen` and `kb:testFor`.
+
+A situation (a decision, conversation, note or event) points at the lens that fits it with
+`kb:lens`. Never the other way round: the lenses stay general and can be shared, the situations
+stay private and can age out. Lenses are for reflection, never labels to put on people.
 
 ## Data model
 
