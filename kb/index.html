@@ -380,38 +380,14 @@
     <script id="schema.org" type="application/ld+json">
 [
   {
-    "@id": "https://ns.nauta.be/kb#DocumentKinds",
+    "@id": "https://ns.nauta.be/kb#Priorities",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/name": [
       {
         "@language": "en",
-        "@value": "Document kinds"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#EvidenceStatuses",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Evidence statuses"
-      }
-    ]
-  },
-  {
-    "@id": "https://ns.nauta.be/kb#LensFamilies",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "Lens families"
+        "@value": "Priorities (Eisenhower)"
       }
     ]
   },
@@ -440,26 +416,26 @@
     ]
   },
   {
-    "@id": "https://ns.nauta.be/kb#Statuses",
+    "@id": "https://ns.nauta.be/kb#DocumentKinds",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/name": [
       {
         "@language": "en",
-        "@value": "Statuses"
+        "@value": "Document kinds"
       }
     ]
   },
   {
-    "@id": "https://ns.nauta.be/kb#Priorities",
+    "@id": "https://ns.nauta.be/kb#LensFamilies",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/name": [
       {
         "@language": "en",
-        "@value": "Priorities (Eisenhower)"
+        "@value": "Lens families"
       }
     ]
   },
@@ -470,7 +446,7 @@
     ],
     "https://schema.org/creator": [
       {
-        "@id": "_:n3ea82cfe00a8405b8c5bfa7caffb9d40b1"
+        "@id": "_:n07398ef1b61c4363997b1d6427bf6619b1"
       }
     ],
     "https://schema.org/dateCreated": [
@@ -504,10 +480,34 @@
     ]
   },
   {
-    "@id": "_:n3ea82cfe00a8405b8c5bfa7caffb9d40b1",
+    "@id": "_:n07398ef1b61c4363997b1d6427bf6619b1",
     "https://schema.org/name": [
       {
         "@value": "Barry Nauta"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb#Statuses",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Statuses"
+      }
+    ]
+  },
+  {
+    "@id": "https://ns.nauta.be/kb#EvidenceStatuses",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Evidence statuses"
       }
     ]
   }
@@ -1504,7 +1504,7 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>Where a lens comes from: a book, a fallacy or bias, a law, a maxim or a practice.</p></td>
+              <td><p>Where a lens comes from: a book, a fallacy or bias, a law, a maxim, an archetype or a practice.</p></td>
             </tr>
             <tr>
               <th>
@@ -1534,6 +1534,9 @@ copy it, adapt it, extend it under your own namespace.</p></dd>
               </th>
               <td>
                 <ul class="pylodelitlist">
+                  <li>
+                    <a href="#archetypeLens">archetype</a>
+                  </li>
                   <li>
                     <a href="#bookLens">book</a>
                   </li>
