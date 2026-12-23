@@ -1,5 +1,7 @@
 # kb: a slim core ontology for a personal knowledge base
 
+[![License](https://img.shields.io/badge/License-CC%20BY%204.0-blue)](LICENSE)
+
 Namespace: `https://ns.nauta.be/kb#` · prefix `kb:` · version 0.4 · licence [CC BY 4.0](LICENSE)
 
 A small vocabulary for giving a personal, LLM-maintained knowledge base of markdown files some
